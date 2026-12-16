@@ -8,3 +8,15 @@
 #to-login,[data-stage="complete"] #to-login,.only-login{display:none!important}
 .top-link.ask{border-color:#ff702f;color:#fff}.top-link.ask:hover{background:#ff702f;color:#071a1f}
 @media (max-width:720px){.top-actions .top-link.ask{display:inline-flex;white-space:nowrap;font-size:12px;padding:0 10px;min-height:32px}}
+
+.tile.shot-live .tile-back{background-size:auto 135%;background-position:0% 50%;animation:live-pan 16s ease-in-out infinite alternate}
+@keyframes live-pan{to{background-position:100% 50%}}
+.tile-back .flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.tile:not(.shot-live) .tile-back .flow{display:none}
+.flow path{fill:none;stroke:#9fe9ff;stroke-width:1.3;stroke-dasharray:5 6;opacity:.75;animation:flow-dash 1.6s linear infinite}
+@keyframes flow-dash{to{stroke-dashoffset:-22}}
+.flow circle{fill:#fff;filter:drop-shadow(0 0 4px #9fe9ff)}
+.flow .scan{fill:#fff;opacity:.22;animation:flow-scan 5.5s linear infinite}
+@keyframes flow-scan{from{transform:translateX(-4px)}to{transform:translateX(204px)}}
+[data-motion="paused"] .tile.shot-live .tile-back,[data-motion="paused"] .flow *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.tile.shot-live .tile-back,.flow path,.flow .scan{animation:none}}

@@ -36,9 +36,20 @@
     { key: 'finance', name: 'Finance', href: './finance/index.html', lines: ['See where the\nnumbers are heading.', 'Decide before\nthe day closes.'], foot: 'ACCOUNTS / RISK' },
     { key: 'energy', name: 'Energy', href: './energy/index.html', lines: ['Hold it until\nit is needed.', 'Sun, storage,\ndemand.'], foot: 'STORAGE / DEMAND' },
   ];
-  const SHOT_IMGS = {"ai": ["ai.jpg", "ai-2.jpg", "ai-3.jpg", "ai-4.jpg", "ai-5.jpg"], "marine": ["marine.jpg", "marine-2.jpg", "marine-3.jpg", "marine-4.jpg", "marine-5.jpg"], "communications": ["communications.jpg", "communications-2.jpg", "communications-3.jpg"], "health": ["health.jpg", "health-2.jpg", "health-3.jpg", "health-4.jpg", "health-5.jpg"], "energy": ["energy.jpg", "energy-2.jpg", "energy-3.jpg", "energy-4.jpg", "energy-5.jpg"], "cities": ["cities.jpg", "cities-2.jpg", "cities-3.jpg", "cities-4.jpg"], "finance": ["finance.jpg", "finance-2.jpg", "finance-3.jpg", "finance-4.jpg"]};
+  const SHOT_IMGS = {"ai": ["ai.jpg", "ai-2.jpg", "ai-3.jpg", "ai-4.jpg", "ai-5.jpg"], "marine": ["marine.jpg", "marine-2.jpg", "marine-3.jpg", "marine-4.jpg", "marine-5.jpg"], "communications": ["communications.jpg", "communications-2.jpg", "communications-3.jpg"], "health": ["live-stream.jpg", "live-vector.jpg", "live-latent.jpg", "live-future.jpg", "live-decoder.jpg", "live-signal.jpg", "health.jpg", "health-2.jpg", "health-3.jpg", "health-4.jpg", "health-5.jpg"], "energy": ["energy.jpg", "energy-2.jpg", "energy-3.jpg", "energy-4.jpg", "energy-5.jpg"], "cities": ["cities.jpg", "cities-2.jpg", "cities-3.jpg", "cities-4.jpg"], "finance": ["finance.jpg", "finance-2.jpg", "finance-3.jpg", "finance-4.jpg"]};
   const SHOT_LINES = {"marine": ["Follow a spill\nby its drift.", "Know where the\nsea takes it.", "Low-cost drifters.\nOne living map.", "Each release\nimproves the next."], "communications": ["One request.\nOne conversation.", "Every channel.\nOne agent.", "Solved, and\nconfirmed solved.", "Agents, models\nand records together."], "health": ["The last 20 hours.\nThe next four.", "Every bedside\nsignal, one line.", "See the turn\nbefore the alarm.", "A whole ward\nat a glance."], "ai": ["Know where.\nKnow when.", "Living world\nmodelling.", "Observe. Estimate.\nForecast. Correct.", "Every forecast\nshows its range."], "energy": ["Hold it until\nit is needed.", "Sun, storage,\ndemand.", "Charge, hold\nor sell.", "A data centre\nplanned by the hour."], "cities": ["See the\ncity change.", "An image is\none moment.", "Fill the time\nbetween passes.", "A forecast for\nevery district."], "finance": ["See where the\nnumbers are heading.", "Decide before\nthe day closes.", "Learn the\nusual rhythm.", "The whole book\nat a glance."]};
   // Every picture and every line is shown once before any of them comes back.
+  // Pictures named live-… drift slowly inside their box and carry a moving line of light.
+  const FLOWS = ['M-10 120 C40 120 50 40 100 40 S150 110 210 60', 'M-10 40 C60 40 70 130 120 120 S170 30 210 50', 'M-10 90 C30 20 80 150 120 80 S170 20 210 100'];
+  function decorate(tile, img) {
+    const back = tile.querySelector('.tile-back'), live = !!img && img.startsWith('live-');
+    back.querySelector('.flow')?.remove();
+    tile.classList.toggle('shot-live', live);
+    if (!live) return;
+    const d = FLOWS[Math.floor(Math.random() * FLOWS.length)], id = 'flow' + (++decorate.n);
+    back.insertAdjacentHTML('beforeend', `<svg class="flow" viewBox="0 0 200 160" preserveAspectRatio="none" aria-hidden="true"><path id="${id}" d="${d}" vector-effect="non-scaling-stroke"/>` + [0, 1.3, 2.6].map(b => `<circle r="2.6"><animateMotion dur="3.9s" begin="${b}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`).join('') + '<rect class="scan" y="0" width="3" height="160"/></svg>');
+  }
+  decorate.n = 0;
   let deck = [];
   function nextCard(live) {
     if (!deck.length) {
@@ -337,6 +348,7 @@
       tile.setAttribute('aria-label', '4WATCH ' + shot.name + '. Open the product page.');
       const back = tile.querySelector('.tile-back');
       if (picture) back.style.backgroundImage = `url("./assets/shots/${card.img}")`;
+      decorate(tile, picture && card.img);
       const eyebrow = tile.querySelector('.snippet-eyebrow');
       eyebrow.innerHTML = '<svg viewBox="0 0 1321 216" aria-hidden="true"><use href="./assets/4watch.svg#word"/></svg><b></b>';
       eyebrow.querySelector('b').textContent = shot.name;
@@ -356,6 +368,7 @@
     tile.classList.add(picture ? 'shot-photo' : 'shot-text');
     tile.setAttribute('aria-label', '4WATCH ' + shot.name + '. Open the product page.');
     if (picture) tile.querySelector('.tile-back').style.backgroundImage = `url("./assets/shots/${card.img}")`;
+    decorate(tile, picture && card.img);
     const eyebrow = tile.querySelector('.snippet-eyebrow');
     eyebrow.innerHTML = '<svg viewBox="0 0 1321 216" aria-hidden="true"><use href="./assets/4watch.svg#word"/></svg><b></b>';
     eyebrow.querySelector('b').textContent = shot.name;
