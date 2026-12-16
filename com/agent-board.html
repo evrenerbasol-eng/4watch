@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4WATCH Communications: agent board</title>
+<meta name="claude:search" content="Animated, layered map of an AI contact centre. A floor of agent cells stands alone, then the model, workflow, learning, data and ledger layers slide open around it and coloured dots start to flow from customer channels. Buttons move the view to each part and any key or cell can be pressed. Light, technical, isometric look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+.board{--bg:#f4f5f6;--bg2:#e9ecee;--ink:#1b2024;--mute:#6d767e;--line:#9aa3ab;--trace:#8f99a1;--off:#eceef0;--offside:#c9ced2;--on:#ffffff;--onside:#b9c0c6;--act:#a9ded8;--actside:#7fbfb8;
+--disp:"Unbounded","Arial Black",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+position:relative;width:100%;color:var(--ink);font-family:var(--body);background:radial-gradient(60% 60% at 30% 10%,#fff 0%,transparent 70%),linear-gradient(135deg,var(--bg),var(--bg2));overflow:hidden}
+.board *{box-sizing:border-box}
+.board svg.stage{display:block;width:100%;height:auto}
+.board text{font-family:var(--mono);fill:var(--ink);user-select:none}
+.face{fill:#fafbfb;stroke:var(--line)}.face.main{fill:#fdfdfe;stroke:var(--ink)}
+.edge{fill:url(#hatch);stroke:var(--line)}
+.ghost{fill:none;stroke:var(--line);stroke-dasharray:3 4;opacity:.7}
+.strand{fill:none;stroke:#7d8790;stroke-width:2.2;stroke-dasharray:.1 7;stroke-linecap:round}
+.thread{fill:none;stroke:var(--line);stroke-width:1.2}.thread.ink{stroke:var(--ink)}
+.trace{fill:none;stroke:var(--trace);stroke-width:1.1}.pad{fill:none;stroke:#aab2b9}.tdot{fill:#5d6870}
+.e0{fill:#fff;stroke:var(--line)}.e1{fill:var(--line)}.inkf{fill:var(--ink)}
+.cell{cursor:pointer;outline:none}
+.cell polygon{stroke-width:9;stroke-linejoin:round;transition:fill .35s,stroke .35s,transform .28s cubic-bezier(.3,1.5,.5,1)}
+.cell .rim{fill:none;stroke:none;stroke-width:12}.cell.on .rim{stroke:#a3acb4;transform:translateY(-9px)}
+.cell .side{fill:var(--offside);stroke:var(--offside)}.cell .top{fill:var(--off);stroke:var(--off);transform:translateY(-3px)}
+.cell.on .side{fill:var(--onside);stroke:var(--onside)}.cell.on .top{fill:var(--on);stroke:var(--on);transform:translateY(-9px)}
+.cell.act .side{fill:var(--actside);stroke:var(--actside)}.cell.act .top{fill:var(--act);stroke:var(--act);transform:translateY(-9px)}
+.cell:hover .top,.cell:focus-visible .top{stroke:var(--ink);stroke-width:2.5}
+.rowh,.clu{cursor:pointer;outline:none}.rowh{fill:#fff;stroke:var(--ink)}.rowh:hover,.rowh:focus-visible{fill:var(--act)}
+.clu rect{fill:#fff;stroke:var(--line)}.clu:hover rect,.clu:focus-visible rect{fill:var(--act);stroke:var(--ink)}
+.card{fill:#fff;stroke:rgba(40,52,62,.32)}.card.ink{stroke:var(--ink)}
+.board .title{font-family:var(--disp);font-weight:300;letter-spacing:.06em}
+.board .ct{font-family:var(--disp);font-weight:400;letter-spacing:.02em}
+.board .sub{fill:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.board .lab{font-weight:500;paint-order:stroke;stroke:#fafbfb;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.link,.layer{transition:opacity .0s}
+.hud{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:14px clamp(14px,2.4vw,32px) 18px;border-top:1px solid rgba(40,52,62,.14);background:rgba(255,255,255,.72)}
+.hud .n b{display:block;font:300 24px/1 var(--disp);font-variant-numeric:tabular-nums}.hud .n span{font:400 12px/1.4 var(--mono);color:var(--mute)}
+.hud .key{display:flex;flex-wrap:wrap;gap:6px 16px;font:400 13px var(--body);color:#45505a}.hud .key i{display:inline-block;width:18px;height:11px;border-radius:6px;margin-right:6px;border:1px solid var(--line);vertical-align:-1px}
+.hud .act{margin-left:auto;display:flex;gap:8px}
+.board button{font:500 14px var(--body);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.board button:hover{border-color:var(--ink)}.board button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.board button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chap{display:flex;flex-wrap:wrap;gap:8px;padding:16px clamp(14px,2.4vw,32px) 0}
+.note{flex-basis:100%;margin:0;font:400 13px/1.45 var(--body);color:var(--mute)}
+.board.bare .chap,.board.bare .hud{display:none}.board.bare{background:none}
+body{margin:0}
+</style>
+</head>
+<body>
+<div class="board" id="board">
+  <div class="chap" role="group" aria-label="Parts of the system"></div>
+  <svg class="stage" role="img" aria-label="Layered map of 4WATCH Communications. Agents sit in the centre, models below them, knowledge, learning and data at the base, the ledger behind, and customer channels on the right."></svg>
+  <div class="hud">
+    <div class="n"><b data-n="open">0</b><span>open agents</span></div><div class="n"><b data-n="act">0</b><span>at work</span></div><div class="n"><b data-n="wait">0</b><span>waiting</span></div><div class="n"><b data-n="done">0</b><span>completed</span></div>
+    <div class="key"><span><i style="background:#eceef0"></i>Off</span><span><i style="background:#fff"></i>Open</span><span><i style="background:#a9ded8"></i>At work</span></div>
+    <div class="act"><button data-a="pause">Pause</button><button data-a="replay">Play from start</button></div>
+    <p class="note">Press any key or agent to switch it. Illustration with a sample flow, not live data.</p>
+  </div>
+</div>
+
+<script>
+/* ============ 1. SCENE: every position, label and colour. World units, not pixels. ============ */
+const SCENE={
+ shear:.42, squash:.52,                       // plane point (u,v) -> x = ox+u+(h-v)*shear , y = oy+v*squash
+ planes:{
+  agents:     {ox:150, oy:560, w:1580,h:640,edge:22,title:"AGENTS",     tx:150, ty:974},
+  models:     {ox:281, oy:1110,w:1200,h:322,edge:14,title:"MODELS",     tx:270, ty:1212,anchor:"end"},
+  workflows:  {ox:150, oy:1340,w:760, h:280,edge:14,title:"WORKFLOWS",  tx:150, ty:1549},
+  connections:{ox:30,  oy:1580,w:760, h:280,edge:14,title:"CONNECTIONS",tx:30,  ty:1790},
+  learning:   {ox:1215,oy:1310,w:860, h:400,edge:14,title:"LEARNING",   tx:2243,ty:1288,anchor:"end"},
+  data:       {ox:1050,oy:1610,w:860, h:380,edge:14,title:"DATA",       tx:1050,ty:1873},
+  ledger:     {ox:30,  oy:360, w:700, h:250,edge:14,title:"LEDGER",     tx:84,  ty:553}},
+ // id, label (| = line break), u, v, width, option group (one pressed per group), pressed at rest
+ modelKeys:[["voice","Voice",70,66,80,"voice",1],["voice2","Local|voice",172,66,80,"voice",0],["quick","Quick|reply",290,66,80,null,1],["under","Under-|standing",408,66,80,"und",1],["under2","Local|model",510,66,80,"und",0],
+  ["balance","Balancer",608,22,92,null,1],
+  ["brief","Case|brief",706,66,80,null,1],["match","Knowledge|match",816,66,80,null,0],["reason","Reasoning",926,66,80,"rea",1],["reason2","Local|model",1028,66,80,"rea",0],["action","Data|action",1138,66,80,null,1],
+  ["quality","Quality check",90,256,120,null,0],["tone","Tone",290,256,120,null,0],["why","Contact reason",608,256,120,null,1],["process","Process facts",920,256,120,null,0],["coach","Training",1110,256,120,null,0]],
+ workflows:["Company website","Products and fees","Process flows","Policies","Training documents","Scripts and FAQs","Intranet notices","Live status feed"],
+ learning:[["Speech to text","Text to speech","Local voice engine"],["Quick reply","Contact reason","Intent in the turn","Tone","Quality score"],["Process learning","Mass issue alert","Knowledge match"]],
+ learningReady:"Contact reason",
+ data:["Customer record","Sales system","Quotation system","Accounts","Contact history","Voice archive"],
+ ledger:["Time-stamped record","Batch delivery","Reconciliation","Evidence archive"],
+ clusters:{count:4,rows:6,perRow:5,openAtStart:(k,r)=>(k===0&&r<4)||(k===1&&r<2)},
+ channels:[["WEB","#e0604f",1],["SOCIAL","#4fae6a",1],["CALL","#e3b233",1],["OUTBOUND","#c9871f",-1],["EMAIL","#5b8def",1],["SMS","#9a6fd0",-1],["VOICE ALERT","#3aa7a0",-1]], // 1 = comes in, -1 = goes out
+ cards:{customer:[2990,648,180,120],recognition:[2362,638,186,140],orchestrator:[2078,613,246,190],events:[2050,850,350,236],client:[560,110,250,120]},
+ /* ============ 2. TIMELINE in seconds ============ */
+ open:{ // start, duration, where the layer slides from (dx,dy)
+  agents:[0,.9,0,0],models:[3,1.4,0,-330],workflows:[5.2,1.3,210,-270],connections:[5.5,1.3,260,-480],learning:[5.8,1.3,-320,-260],data:[6.1,1.3,-260,-500],ledger:[7.9,1.2,70,240],entry:[9.3,1.4,-260,0]},
+ cellsOpen:[.9,.055],      // first row opens at .9 s, then one cell every .055 s
+ modelKeysAt:[4.5,.09], baseKeysAt:[7.3,.05],
+ flow:{in:10.9,t2o:12.1,crm:12.2,fan:12.5,post:13.1,keys:13.1,ledger:14.2,client:14.8,live:15}, // when dots start on each kind of line
+ simStart:12.9, tick:.9,
+ camera:[[0,"agents"],[2.8,"agents"],[4.6,"core"],[5.3,"core"],[7.4,"system"],[9,"system"],[10.8,"all"]],
+ views:{ // centre x, centre y, width, height that must be visible
+  agents:[1075,752,1960,560],core:[1030,930,2080,830],system:[1130,985,2480,1880],all:[1568,990,3330,1880],
+  models:[850,1195,1640,420],knowledge:[480,1575,1180,600],learning:[1640,1570,1330,740],ledger:[530,360,1380,640],entry:[2610,745,1270,760]}
+};
+const CHAPTERS=[["all","Whole system",null],["entry","Channels",["entry"]],["agents","Agents",["agents"]],["models","Models",["models"]],["knowledge","Knowledge",["workflows","connections"]],["learning","Learning and data",["learning","data"]],["ledger","Ledger",["ledger"]]];
+
+/* ============ 3. DRAWING ============ */
+(()=>{
+const root=document.getElementById("board"),svg=root.querySelector("svg.stage"),q=new URLSearchParams(location.search),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const bare=q.get("ui")==="0"||location.hash==="#bare";if(bare)root.classList.add("bare");
+let VW=1600,VH=900;
+const S=SCENE,PL=S.planes,P=(p,u,v)=>[PL[p].ox+u+(PL[p].h-v)*S.shear,PL[p].oy+v*S.squash],f=n=>(+n).toFixed(1),pt=a=>a.map(p=>f(p[0])+","+f(p[1])).join(" ");
+const ORDER=["data","learning","connections","workflows","models","ledger","agents","entry"];
+svg.innerHTML=`<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><path d="M0 0V5" stroke="#9aa3ab"/></pattern></defs><g id="cam"><g id="under"></g>${ORDER.map(k=>(k==="entry"?`<g id="dotsB"></g>`:"")+`<g class="layer" id="L-${k}"></g>`).join("")}<g id="over"></g><g id="dots"></g></g>`;
+const $=s=>root.querySelector(s),add=(s,h)=>{const e=typeof s==="string"?$(s):s;e.insertAdjacentHTML("beforeend",h);return e.lastElementChild},L=k=>$("#L-"+k);
+const quad=(p,u,v,w,h)=>pt([P(p,u-w/2,v-h/2),P(p,u+w/2,v-h/2),P(p,u+w/2,v+h/2),P(p,u-w/2,v+h/2)]);
+const txt=(x,y,t,cls="lab",size=12,anchor="middle")=>`<text x="${f(x)}" y="${f(y)}" class="${cls}" font-size="${size}" text-anchor="${anchor}">${t}</text>`;
+for(const k of ORDER){const p=PL[k];if(!p)continue;const c=[P(k,0,0),P(k,p.w,0),P(k,p.w,p.h),P(k,0,p.h)],d=p.edge;
+ add(L(k),`<polygon class="edge" points="${pt([c[3],c[2],[c[2][0],c[2][1]+d],[c[3][0],c[3][1]+d]])}"/>`);add(L(k),`<polygon class="face ${k==="agents"?"main":""}" points="${pt(c)}"/>`);
+ add(L(k),`<text class="title" x="${p.tx}" y="${p.ty}" text-anchor="${p.anchor||"start"}">${p.title}</text>`)}
+for(let r=0;r<2;r++)for(let i=0;i<4;i++)add(L("connections"),`<polygon class="ghost" points="${quad("connections",106+i*160+r*40,84+r*101,88,68)}"/>`);
+/* links */
+const links=[],link=(a,b,html,where="#under")=>{const g=add(where,`<g class="link">${html}</g>`);links.push({a,b,g});return g};
+const strand=(a,b,s,e,c1,c2,where)=>link(a,b,`<path class="strand" d="M${s}C${c1} ${c2} ${e}"/><circle class="e0" cx="${s[0]}" cy="${s[1]}" r="3"/><rect class="e1" x="${e[0]-3}" y="${e[1]-3}" width="6" height="6"/>`,where);
+const tag=(a,b,x,y,t)=>link(a,b,`<g class="lod"><rect x="${x-84}" y="${y-14}" width="168" height="20" fill="#f3f4f5"/>${txt(x,y,t)}</g>`,"#over");
+const mB=(u)=>{const e=P("models",u,PL.models.h);e[1]+=14;return e};
+for(let j=0;j<6;j++){const s=P("workflows",330+j*44,0),e=mB(70+j*44);strand("workflows","models",s,e,[s[0],s[1]-28],[e[0],e[1]+28])}
+for(let j=0;j<5;j++){const s=P("connections",PL.connections.w,70+j*36),e=mB(380+j*40);strand("connections","models",s,e,[s[0]+120,s[1]],[e[0],e[1]+230])}
+for(let j=0;j<5;j++){const s=P("learning",0,60+j*40),e=mB(700+j*46);strand("learning","models",s,e,[s[0]-150,s[1]],[e[0],e[1]+110])}
+for(let j=0;j<3;j++){const s=P("workflows",PL.workflows.w,70+j*40),e=P("learning",0,300+j*34);strand("workflows","learning",s,e,[s[0]+120,s[1]],[e[0]-120,e[1]])}
+for(let j=0;j<3;j++){const s=P("data",0,270+j*34),e=mB(600+j*36);strand("data","models",s,e,[s[0]-120,s[1]],[e[0],e[1]+260])}
+for(let j=0;j<8;j++){const u=120+j*86,s=P("data",u,0),e=P("learning",u-70,PL.learning.h);e[1]+=14;strand("data","learning",s,e,[s[0],s[1]-18],[e[0],e[1]+18])}
+for(let j=0;j<6;j++){const s=P("agents",60+j*34,0),e=P("ledger",330+j*40,PL.ledger.h);e[1]+=14;strand("agents","ledger",s,e,[s[0],s[1]-30],[e[0],e[1]+30])}
+tag("workflows","models",470,1300,"rules and facts");tag("connections","models",960,1702,"live data");tag("learning","models",1090,1400,"tested, then live");tag("data","learning",1990,1582,"training data");tag("agents","ledger",800,532,"every step recorded");
+/* moving dots: each has a path, a colour, a lap time, a phase and a start kind */
+const dots=[],dot=(path,col,dur,phase,kind,rev=0,r=4.4)=>{if(still)return;const n=160,len=path.getTotalLength(),pts=[];for(let i=0;i<=n;i++){const p=path.getPointAtLength(len*i/n);pts.push([p.x,p.y])}dots.push({el:add(kind==="in"?"#dotsB":"#dots",`<circle r="${r}" fill="${col}" opacity="0"/>`),pts,dur,phase,kind,rev})};
+const line=(a,b,d,cls="thread",extra="",where="#over")=>link(a,b,`<path class="${cls}" d="${d}"/>${extra}`,where).querySelector("path");
+const sq=(x,y,c="e1",s=7)=>`<rect class="${c}" x="${f(x-s/2)}" y="${f(y-s/2)}" width="${s}" height="${s}"/>`,ci=(x,y,c="e0",r=3.5)=>`<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${r}"/>`;
+for(let j=0;j<12;j++){const e=P("models",40+j*(PL.models.w-80)/11,0),y0=P("agents",0,PL.agents.h)[1]+22,p=line("agents","models",`M${e[0]},${y0}V${e[1]}`,"strand",ci(e[0],y0)+sq(...e,"e1",6));
+ for(let n=0;n<3;n++)dot(p,S.channels[(j*3+n*2)%7][1],1.5+((j*7+n*5)%9)*.17,(j*.37+n*.83)%1,"post",(j+n)%2,4)}
+tag("agents","models",1650,1010,"ask and answer");
+{const a=P("workflows",0,193),C=S.cards.client,p=line("workflows","ledger",`M${a}C-150,1150 -150,290 ${C[0]},${C[1]+65}`,"thread ink",ci(...a)+sq(C[0],C[1]+65,"inkf"),"#under");dot(p,"#1b2024",6,0,"live");dot(p,"#1b2024",6,.5,"live");dot(p,"#1b2024",6,.25,"live",1);tag("workflows","ledger",66,800,"live status")}
+[[68,1005,264],[193,1022,248]].forEach(([v,u,kv])=>{const s=P("workflows",710,v),e=P("models",u,PL.models.h),k1=P("models",u,kv),k=P("models",989,kv);dot(line("workflows","models",`M${s}C${s[0]+150},${s[1]} ${e[0]},${e[1]+110} ${e}L${k1}L${k}`,"thread ink",ci(...s,"inkf",3)+sq(...k,"inkf",6)),"#1b2024",v>100?3.2:4.6,0,"keys",0,3)});
+/* ledger <-> client */
+{const C=S.cards.client,s=P("ledger",420,0),a=[C[0]+60,C[1]+C[3]],b=[C[0]+C[2],C[1]+70],g=P("agents",560,0);
+ const p1=line("ledger","ledger",`M${s}C${s[0]},${s[1]-70} ${a[0]},${a[1]+70} ${a}`,"thread",ci(...s)),p2=line("ledger","agents",`M${b}C${b[0]+230},${b[1]} ${g[0]},${g[1]-260} ${g}`,"thread",sq(...g));
+ dot(p1,"#1b2024",3.4,0,"ledger");dot(p1,"#1b2024",3.4,.5,"ledger");dot(p2,"#1b2024",4.2,.2,"client");dot(p2,"#1b2024",4.2,.7,"client");
+ add(L("ledger"),`<rect class="card ink" x="${C[0]}" y="${C[1]}" width="${C[2]}" height="${C[3]}"/>`);add(L("ledger"),`<g transform="translate(${C[0]+18},${C[1]+34})" fill="none" stroke="#1b2024" stroke-width="1.5" stroke-linejoin="round"><path d="M6 22 28 8l22 14v4H6z"/><path d="M12 26v18M22 26v18M34 26v18M44 26v18"/><path d="M6 44h44v6H6z"/></g>`);
+ add(L("ledger"),txt(C[0]+88,C[1]+60,"CLIENT","ct",22,"start"));add(L("ledger"),`<g class="lod">${txt(C[0]+88,C[1]+82,"own systems","sub",11,"start")}</g>`);
+ tag("ledger","ledger",420,300,"sent in batches");tag("ledger","agents",1030,290,"approved or returned")}
+S.ledger.forEach((n,i)=>{const u=95+i*168,l=P("ledger",u,157);add(L("ledger"),`<polygon points="${quad("ledger",u,105,110,44)}" fill="#fff" stroke="#9aa3ab" stroke-width="1.5" stroke-linejoin="round"/>`);add(L("ledger"),`<g class="lod">${txt(...l,n,"lab",11.5)}</g>`)});
+/* circuit traces */
+const ch=a=>{const o=[];a.forEach((p,i)=>{const b=a[i-1],n=a[i+1];if(!b||!n){o.push(p);return}const d=(x,y)=>{const l=Math.hypot(y[0]-x[0],y[1]-x[1])||1;return[(y[0]-x[0])/l,(y[1]-x[1])/l]},a1=d(p,b),a2=d(p,n);o.push([p[0]+a1[0]*7,p[1]+a1[1]*7],[p[0]+a2[0]*7,p[1]+a2[1]*7])});return o};
+const tr=(pl,a,dash)=>`<path class="trace"${dash?' stroke-dasharray="4 4"':""} d="M${ch(a).map(p=>P(pl,...p).map(f).join(",")).join("L")}"/>`,td=(pl,u,v)=>ci(...P(pl,u,v),"tdot",2.6),ts=(pl,u,v)=>sq(...P(pl,u,v),"tdot",6);
+const pad=(pl,u,v,w,h)=>{const x0=u-w/2-9,x1=u+w/2+9,y0=v-h/2-8,y1=v+h/2+8;return`<polygon class="pad" points="${pt(ch([[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0],[x1,y0]]).slice(1,-1).map(p=>P(pl,...p)))}"/>`};
+const press=(el,fn)=>{el.addEventListener("click",fn);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}})};
+const cellSvg=(pts,id,label)=>`<g class="cell" ${id?`id="${id}"`:""} tabindex="0" role="button" aria-label="${label}"><polygon class="side" points="${pts}"/><polygon class="rim" points="${pts}"/><polygon class="top" points="${pts}"/></g>`;
+/* base keys: workflows, learning, data */
+const baseKeys=[];
+function circuit(pl,items,col){const bus={};items.forEach(([name,u,v,w,ready])=>{const x0=u-w/2-9,b=v+66;(bus[b]=bus[b]||[]).push(x0);add(L(pl),pad(pl,u,v,w,44));add(L(pl),tr(pl,[[x0,v+20],[x0-.01,b]]));add(L(pl),td(pl,x0,b));
+  const el=add(L(pl),cellSvg(quad(pl,u,v,w,44),"",name));add(L(pl),`<g class="lod">${txt(...P(pl,u,v+52),name)}</g>`);const k={el,pl,on:!!ready,user:null};baseKeys.push(k);press(el,()=>{k.user=!(k.user??k.on);paint()})});
+ const bs=Object.keys(bus).map(Number).sort((a,b)=>a-b);bs.forEach(b=>add(L(pl),tr(pl,col.right?[[Math.min(...bus[b]),b],[col.u,b]]:[[col.u,b],[Math.max(...bus[b]),b]])));
+ add(L(pl),tr(pl,[[col.u,bs[bs.length-1]],[col.u-.01,col.end]]));add(L(pl),ts(pl,col.u,col.end))}
+circuit("workflows",S.workflows.map((n,i)=>[n,105+(i%4)*183,68+Math.floor(i/4)*125,112,i===2||i===3||i===7]),{u:742,end:14,right:1});
+circuit("learning",S.learning.flatMap((r,y)=>r.map((n,x)=>r.length>3?[n,105+x*166,70+y*125,112,n===S.learningReady]:[n,150+x*205,70+y*125,120,0])),{u:28,end:14});
+circuit("data",S.data.map((n,i)=>[n,150+(i%3)*270,i<3?90:235,130,i===0||i===4]),{u:812,end:110,right:1});
+{const a=P("data",PL.data.w,110),R=S.cards.recognition,x=R[0]+R[2]/2,y=R[1]+R[3],p=line("data","entry",`M${x},${y}C${x},${y+520} ${a[0]+260},${a[1]} ${a}`,"thread ink",ci(x,y,"inkf")+sq(...a,"inkf"),"#under");dot(p,"#1b2024",3.4,0,"crm");dot(p,"#1b2024",3.4,.5,"crm",1);tag("data","entry",2380,1330,"customer lookup")}
+/* model keys */
+const BUS=156,M="models";
+S.modelKeys.forEach(([id,,u,v,w])=>{const h=id==="balance"?30:44;add(L(M),pad(M,u,v,w,h));if(v===66){const x0=u-w/2-9;add(L(M),tr(M,[[x0,v+20],[x0-.01,BUS]]));add(L(M),td(M,x0,BUS))}});
+add(L(M),tr(M,[[21,BUS],[1100,BUS]]));[[290,180],[608,608],[920,1040]].forEach(([u,x])=>{add(L(M),tr(M,u===x?[[u,226],[u,BUS]]:[[u,226],[u,212],[x,212],[x,BUS]]));add(L(M),td(M,u,226));add(L(M),ts(M,x,BUS))});
+add(L(M),tr(M,[[920,286],[920,302],[440,302],[440,BUS]],1));add(L(M),ts(M,440,BUS));[580,636].forEach(x=>{add(L(M),tr(M,[[x,BUS],[x,45]]));add(L(M),ts(M,x,45))});
+const mk={},later=[];S.modelKeys.forEach(([id,name,u,v,w,grp,on])=>{const h=id==="balance"?30:44,el=add(L(M),cellSvg(quad(M,u,v,w,h),"",name.replace("-|","").replace("|"," "))),l=id==="balance"?P(M,u-20,v+46):P(M,u,v+h/2+28);
+ later.push(`<g class="lod">${name.split("|").map((t,i)=>txt(l[0]-i*5,l[1]+i*13,t,"lab",11)).join("")}</g>`);mk[id]={el,on:!!on,grp};press(el,()=>{if(grp){for(const k in mk)if(mk[k].grp===grp)mk[k].on=false;mk[id].on=true}else mk[id].on=!mk[id].on;paint()})});
+later.forEach(h=>add(L(M),h));
+[[290,190,"FAST · conversation"],[920,190,"DEEP · resolution"]].forEach(([u,v,t])=>add(L(M),`<g class="lod">${txt(...P(M,u,v),t,"lab",13)}</g>`));
+/* agent cells */
+const CW=46,CH=58,GX=16,GV=30,KW=5*CW+4*GX,cells=[],rowsOf={};
+for(let k=0;k<S.clusters.count;k++){const u0=100+k*(KW+74);
+ for(let r=0;r<S.clusters.rows;r++){const v=96+r*(CH+GV),key=k+"-"+r,h=P("agents",u0-34,v),list=rowsOf[key]=[],rh=add(L("agents"),`<rect class="rowh" x="${f(h[0]-6)}" y="${f(h[1]-6)}" width="12" height="12" tabindex="0" role="button" aria-label="Cluster ${k+1}, row ${r+1}: switch five agents"/>`);press(rh,()=>group(list));
+  for(let i=0;i<S.clusters.perRow;i++){const c={id:cells.length,k,r,on:S.clusters.openAtStart(k,r),end:0};c.el=add(L("agents"),cellSvg(quad("agents",u0+i*(CW+GX)+CW/2,v,CW-10,CH-10),"",`Agent ${c.id+1}`));cells.push(c);list.push(c);press(c.el,()=>{c.on=!c.on;if(!c.on)c.end=0;paint()})}}
+ const l=P("agents",u0+KW/2,PL.agents.h-22),b=add(L("agents"),`<g class="clu lod" tabindex="0" role="button" aria-label="Cluster ${k+1}: switch thirty agents"><rect x="${f(l[0]-50)}" y="${f(l[1]-12)}" width="100" height="24"/>${txt(l[0],l[1]+4,"CLUSTER "+(k+1),"lab",11)}</g>`);press(b,()=>group(cells.filter(c=>c.k===k)))}
+const group=list=>{const all=list.every(c=>c.on);list.forEach(c=>{c.on=!all;if(all)c.end=0});paint()};
+/* entry: customer -> channel -> socket -> one stream -> recognition -> orchestrator -> agents */
+{const E=L("entry"),{customer:C,recognition:R,orchestrator:O,events:V}=S.cards,CX=2650,W=256,SX=2610,BX=2572,MY=708,y=i=>480+i*76;
+ const card=(r,t,subs,ink,top=0)=>{add(E,`<rect class="card ${ink?"ink":""}" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"/>`);add(E,txt(r[0]+16,r[1]+46+top,t,"ct",17.5,"start"));add(E,`<g class="lod">${subs.map((s,i)=>txt(r[0]+16,r[1]+72+top+i*19,s,"sub",11,"start")).join("")}</g>`)};
+ S.channels.forEach(([n,col,dir],i)=>{const e=P("agents",PL.agents.w,50+i*88),oy=O[1]+30+i*21.5;
+  const p=line("entry","entry",`M${C[0]},${MY}C${C[0]-50},${MY} ${CX+W+50},${y(i)} ${CX+W},${y(i)}L${BX},${y(i)}L${BX},${MY}L${R[0]+R[2]},${MY}`,"thread","","#under"),g=line("entry","agents",`M${O[0]},${oy}C${O[0]-70},${oy} ${e[0]+70},${e[1]} ${e}`,"thread",sq(...e,"e1",6));
+  for(let n=0;n<2;n++){dot(p,col,4.6+i*.25+n*.5,(n*.5+i*.13)%1,"in",dir<0);dot(g,col,2.6+i*.2+n*.4,(n*.5+i*.17)%1,"fan",dir<0)}
+  add(E,`<g><rect x="${SX-11}" y="${y(i)-11}" width="22" height="22" fill="#fff" stroke="#5d6870"/><rect x="${SX-4}" y="${y(i)-4}" width="8" height="8" fill="none" stroke="#aab2b9"/><rect class="card" x="${CX}" y="${y(i)-24}" width="${W}" height="48"/><circle cx="${CX+22}" cy="${y(i)}" r="7" fill="${col}"/>${txt(CX+42,y(i)+7,n,"ct",18,"start")}<g class="lod">${txt(CX+W-14,y(i)+4,dir>0?"in":"out","sub",11,"end")}</g></g>`)});
+ line("entry","entry",`M${BX},${y(0)}V${y(6)}V${V[1]+140}H${V[0]+V[2]}`,"thread ink",sq(V[0]+V[2],V[1]+140,"inkf"),"#under");
+ const o=line("entry","entry",`M${R[0]},${MY}H${O[0]+O[2]}`,"thread ink",sq(O[0]+O[2],MY,"inkf"));dot(o,"#1b2024",1.6,0,"t2o");
+ add(E,`<rect class="card ink" x="${C[0]}" y="${C[1]}" width="${C[2]}" height="${C[3]}"/>`);add(E,`<g transform="translate(${C[0]+66},${C[1]+18})" fill="none" stroke="#1b2024" stroke-width="1.6"><circle cx="22" cy="14" r="9"/><path d="M5 42c2-11 9-15 17-15s15 4 17 15"/></g>`);add(E,txt(C[0]+C[2]/2,C[1]+96,"CUSTOMER","ct",19));
+ card(R,"RECOGNITION",["who is it","match identity","short brief"]);card(O,"ORCHESTRATOR",["queue","capacity","assign","hand over"],1,18);
+ add(E,`<rect class="card ink" x="${V[0]}" y="${V[1]}" width="${V[2]}" height="${V[3]}"/>`);add(E,txt(V[0]+16,V[1]+32,"EVENT STREAM","ct",17,"start"));add(E,`<g id="log"></g>`);
+ tag("entry","entry",SX,440,"one socket per channel");
+ for(let i=0;i<9;i++)add("#log",`<g><circle cx="${V[0]+88}" cy="${V[1]+57+i*20}" r="4.5"/><text class="lod" x="${V[0]+16}" y="${V[1]+61+i*20}" font-size="12" style="fill:#6d767e"></text><text class="lod" x="${V[0]+102}" y="${V[1]+61+i*20}" font-size="12"></text><rect class="far" x="${V[0]+104}" y="${V[1]+54+i*20}" width="60" height="6" rx="3" fill="#c3cad0"/></g>`)}
+
+/* ============ 4. CLOCK. Everything is a function of t, so it can be paused, restarted or driven by scroll. ============ */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-x,4);
+let t=0,playing=!still,last=0,focus="all",cam=null,seed=7,log=[],Q=0,done=0,nextTick=S.simStart,key="";
+const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const opened=k=>clamp((t-S.open[k][0])/S.open[k][1]);
+function resetSim(){seed=7;log=[];Q=0;done=0;nextTick=S.simStart;cells.forEach(c=>{c.end=0;c.on=S.clusters.openAtStart(c.k,c.r)})}
+const ev=(c,s)=>{const m=Math.floor(nextTick/60),x=Math.floor(nextTick%60);log.unshift([String(m).padStart(2,"0")+":"+String(x).padStart(2,"0"),c,s]);log.length=Math.min(log.length,9)};
+const inc=S.channels.filter(c=>c[2]>0);
+function simTo(T){while(nextTick<=T){cells.forEach(c=>{if(c.end&&nextTick>=c.end){c.end=0;done++;if(rnd()<.35)ev("#1b2024",`agent ${c.id+1} · done · in ledger`)}});
+ const n=rnd()<.4?1:rnd()<.6?3:6;Q=Math.min(99,Q+n);const c=inc[Math.floor(rnd()*inc.length)];ev(c[1],`${c[0].toLowerCase()} · contact arrived`);if(rnd()<.55)ev("#5d6870",rnd()<.75?"recognition · customer matched":"recognition · new contact");
+ const idle=cells.filter(x=>x.on&&!x.end);let first=1;while(mk.balance.on&&Q&&idle.length){const a=idle.splice(Math.floor(rnd()*idle.length),1)[0];a.end=nextTick+4+rnd()*9;Q--;if(first){ev("#3aa7a0",`orchestrator · agent ${a.id+1}`);first=0}}
+ nextTick+=S.tick}}
+function paint(){ // states of keys and cells
+ let o=0,a=0;cells.forEach(c=>{const w=S.cellsOpen[0]+(c.r*.28+((c.id%5)+c.k*5)*S.cellsOpen[1]),vis=c.on&&t>=w,act=vis&&c.end>0;if(vis)o++;if(act)a++;c.el.setAttribute("class","cell"+(act?" act":vis?" on":""))});
+ Object.values(mk).forEach((k,i)=>k.el.setAttribute("class","cell"+(k.on&&t>=S.modelKeysAt[0]+i*S.modelKeysAt[1]?" act":"")));
+ baseKeys.forEach((k,i)=>{const live=t>=S.baseKeysAt[0]+i*S.baseKeysAt[1];k.el.setAttribute("class","cell"+(live?((k.user??k.on)?" act":" on"):""))});
+ const N={open:o,act:a,wait:Q,done};for(const k in N)root.querySelector(`[data-n=${k}]`).textContent=N[k];
+ [...$("#log").children].forEach((g,i)=>{const e=log[i],[c,x,y,z]=g.children;g.style.display=e?"":"none";if(e){c.setAttribute("fill",e[1]);x.textContent=e[0];y.textContent=e[2];z.setAttribute("width",e[2].length*6.4)}})}
+function camAt(T){const K=S.camera;let i=0;while(i<K.length-1&&T>=K[i+1][0])i++;const a=S.views[K[i][1]];if(i===K.length-1)return a;const b=S.views[K[i+1][1]],x=ease(clamp((T-K[i][0])/(K[i+1][0]-K[i][0])));return a.map((n,j)=>n+(b[j]-n)*x)}
+const ch2=n=>CHAPTERS.find(c=>c[0]===n);
+let lod=-1;
+function frame(dt){
+ for(const k of ORDER){const[s,d,dx,dy]=S.open[k],x=clamp((t-s)/d),e=out(x),g=L(k),sel=ch2(focus)[2],dim=sel&&!sel.includes(k)?.2:1;g._o=g._o===undefined?dim:g._o+(dim-g._o)*clamp(dt*5);g.setAttribute("transform",`translate(${f(dx*(1-e))},${f(dy*(1-e))})`);g.setAttribute("opacity",(clamp(x*3.5)*g._o).toFixed(3));g.style.display=x>0?"":"none"}
+ links.forEach(l=>{const s=Math.max(S.open[l.a][0]+S.open[l.a][1],S.open[l.b][0]+S.open[l.b][1]),x=clamp((t-s+.35)/.8),sel=ch2(focus)[2],dim=sel&&!(sel.includes(l.a)||sel.includes(l.b))?.15:1;l.o=l.o===undefined?dim:l.o+(dim-l.o)*clamp(dt*5);l.g.setAttribute("opacity",(x*l.o).toFixed(3))});
+ dots.forEach(d=>{const s=S.flow[d.kind],a=t-s;if(a<0){d.el.setAttribute("opacity",0);return}const x=(a/d.dur+d.phase)%1,u=d.rev?1-x:x,i=u*(d.pts.length-1),j=Math.floor(i),p=d.pts[j],n=d.pts[Math.min(j+1,d.pts.length-1)],k=i-j;d.el.setAttribute("cx",f(p[0]+(n[0]-p[0])*k));d.el.setAttribute("cy",f(p[1]+(n[1]-p[1])*k));d.el.setAttribute("opacity",(clamp(a/.6)*clamp(x*12)*clamp((1-x)*12)).toFixed(2))});
+ const want=focus==="all"?camAt(t):S.views[focus];cam=!cam||(focus==="all"&&!cam.free)?Object.assign([...want],{free:0}):Object.assign(cam.map((n,i)=>n+(want[i]-n)*clamp(dt*3.2)),{free:focus!=="all"||Math.abs(cam[2]-want[2])>2?1:0});
+ const s=Math.min(VW/cam[2],VH/cam[3]);$("#cam").setAttribute("transform",`translate(${f(VW/2-cam[0]*s)},${f(VH/2-cam[1]*s)}) scale(${s.toFixed(4)})`);
+ const px=s*(svg.clientWidth||VW)/VW,v=clamp(focus==="all"?(px-.5)/.16:(px-.42)/.08).toFixed(2),ts=clamp(17/px,26,focus==="all"?56:44).toFixed(0);if(v+ts!==lod){lod=v+ts;root.querySelectorAll(".lod").forEach(e=>e.setAttribute("opacity",v));root.querySelectorAll(".far").forEach(e=>e.setAttribute("opacity",1-v));root.querySelectorAll(".title").forEach(e=>e.setAttribute("font-size",ts))}
+ const k=[Math.floor(t*12),t<S.simStart].join();if(k!==key){key=k;simTo(t);paint()}}
+function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing)t+=dt;frame(dt);
+ if(tour&&playing&&t>12.5){const n=Math.floor((t-12.5)/5)%(CHAPTERS.length-1)+1;if(CHAPTERS[n][0]!==focus)show(CHAPTERS[n][0])}
+ if(visible)requestAnimationFrame(loop)}
+/* ============ 5. CONTROLS ============ */
+let tour=false,visible=true;
+const chap=root.querySelector(".chap");CHAPTERS.forEach(([id,name])=>{const b=document.createElement("button");b.textContent=name;b.dataset.f=id;b.onclick=()=>{tour=false;show(id)};chap.append(b)});
+const show=id=>{if(!S.views[id]||!ch2(id))return;focus=id;if(id!=="all"&&t<11)api.seek(16);cam&&(cam.free=1);chap.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===id))};
+const pb=root.querySelector("[data-a=pause]"),setPlay=p=>{playing=p;pb.textContent=p?"Pause":"Play"};pb.onclick=()=>setPlay(!playing);root.querySelector("[data-a=replay]").onclick=()=>api.play(0);
+const api=window.AgentBoard={play(from){if(from!==undefined){api.seek(from);show("all")}setPlay(true)},pause(){setPlay(false)},seek(s){if(s<t)resetSim();t=s;simTo(t);key="";frame(1);paint()},focus:show,get time(){return t},scene:S,
+ frameAt(s,fo="all"){setPlay(false);focus=fo;resetSim();t=s;cam=null;key="";lod=-1;frame(10);paint()}};
+addEventListener("message",e=>{const d=e.data||{};if(d.board==="focus"){tour=false;show(d.value)}if(d.board==="play")api.play(d.value);if(d.board==="pause")api.pause();if(d.board==="seek")api.seek(d.value)});
+function size(){const n=root.clientWidth<700;VW=n?900:1600;VH=n?(bare?680:900):(bare?1200:900);svg.setAttribute("viewBox",`0 0 ${VW} ${VH}`);tour=n&&!still&&!bare;lod=-1}
+addEventListener("resize",size);size();show("all");cam=null;
+if(still){t=20;simTo(20)}
+if(q.get("focus")){t=20;simTo(20);show(q.get("focus"))}
+if(parent!==window)new ResizeObserver(()=>parent.postMessage({board:"height",value:root.offsetHeight},"*")).observe(root);
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!visible){visible=true;last=performance.now();requestAnimationFrame(loop)}visible=v},{threshold:.05}).observe(root);
+requestAnimationFrame(n=>{last=n;loop(n)});
+})();
+</script>
+</body>
+</html>

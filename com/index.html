@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4WATCH Com: AI agents for contact centres</title>
+<meta name="description" content="An AI agent that answers on any channel, understands what the customer needs and completes the request within your rules. In development.">
+<meta name="claude:search" content="Product page for 4WATCH Com, an AI agent for contact centres. A dark photo opening leads to an animated map of the system, then a scroll tour where the map moves to each module, followed by testing, team, promises and questions.">
+<link rel="icon" href="../assets/four.svg" type="image/svg+xml"><link rel="stylesheet" href="../product/fonts.css">
+<style>
+:root{--ink:#071a1f;--deep:#0b2b2c;--paper:#e3f7ee;--satin:#f2f4f5;--orange:#ff591c;--soft:#3f5f5c;--pale:#b5d4cb;--line:#b9d9cd;--gut:clamp(20px,5vw,88px);--head:64px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{margin:0;font:400 18px/1.55 Inter,Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1,h2,h3{font-weight:500;text-wrap:balance}h1,h2{font-family:'Inter Display',Inter,sans-serif}
+h1{font-size:clamp(44px,6.6vw,104px);line-height:1.02;letter-spacing:-.04em}
+h2{font-size:clamp(34px,4.3vw,66px);line-height:1.07;letter-spacing:-.032em}
+h3{font-size:clamp(23px,1.9vw,30px);line-height:1.2;letter-spacing:-.018em}
+p{text-wrap:pretty}ul,ol{list-style:none}a{color:inherit}img{display:block;max-width:100%}
+section{padding:clamp(72px,10vw,152px) var(--gut)}.in{max-width:1480px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:8px;background:var(--orange);color:var(--ink);font-weight:600;font-size:17px;text-decoration:none}
+.btn:hover{background:#ff7442}.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.line:hover{background:rgba(255,255,255,.12)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.small{font-size:15px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;inset:0 0 auto;z-index:30;height:var(--head);display:flex;align-items:center;gap:26px;padding:0 var(--gut);background:rgba(5,20,24,.84);backdrop-filter:blur(14px);color:#f1fbf7}
+.logo{display:flex;align-items:center;gap:.32em;text-decoration:none;font:400 23px/1 Arial,Helvetica,sans-serif;letter-spacing:-.045em;white-space:nowrap}.logo svg{height:.73em;width:4.45em;overflow:hidden}
+.bar nav{display:flex;gap:4px;margin-left:auto}.bar nav a{padding:10px 13px;border-radius:6px;font-size:15px;text-decoration:none;color:var(--pale)}.bar nav a:hover{color:#fff}.bar nav a[aria-current]{color:#fff;box-shadow:inset 0 -2px var(--orange);border-radius:0}
+.home{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:15px;color:var(--pale);white-space:nowrap}.home:hover{color:#fff}.home svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.homes{display:flex;gap:20px}.bar .corp{margin-left:10px;border-left:1px solid #2a5a52;border-radius:0;padding-left:22px}@media(max-width:900px){.bar nav{display:none}.homes{margin-left:auto}}
+</style>
+<header class="bar"><a class="logo" href="#top" aria-label="4WATCH Com"><svg viewBox="0 0 1321 216" aria-hidden="true"><use href="../assets/4watch.svg#word"/></svg><span>Com</span></a><nav aria-label="Products"><a href="../index.html">AI</a><a href="../marine/index.html">Marine</a><a href="../health/index.html">Health</a><a href="../energy/index.html">Energy</a><a href="../com/index.html" aria-current=page>Com</a><a href="../cities/index.html">Cities</a><a href="../finance/index.html">Finance</a><a class="corp" href="../corporate/index.html">Corporate</a></nav><span class="homes"><a class="home" href="../contact/index.html">Contact</a><a class="home login" href="../contact/index.html#access"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v14h-6M3 10h10m-4-4 4 4-4 4"/></svg>Client login</a></span></header>
+
+<main id="top">
+<style>
+.hero{position:relative;min-height:min(100svh,1080px);display:flex;align-items:flex-end;padding-top:calc(var(--head) + 48px);padding-bottom:clamp(48px,7vw,104px);color:#fff;background:var(--ink);overflow:hidden}
+.hero>img,.close>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>img{object-position:72% 50%}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,11,20,.82),rgba(6,11,20,.42) 46%,transparent 72%)}
+.hero .in{position:relative;z-index:1;width:100%}.hero h1{max-width:11ch}
+.hero p.lead{max-width:34em;margin-top:28px;font-size:clamp(19px,1.5vw,23px);color:#dde3ea}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}.hero .small{margin-top:32px;color:var(--pale);max-width:44em}
+@media(max-width:700px){.hero>img{height:60%;object-position:97% 50%}.hero::after{background:linear-gradient(0deg,#071a1f 44%,rgba(7,26,31,.5) 66%,rgba(7,26,31,.12) 92%)}}
+</style>
+<section class="hero">
+  <img src="assets/hero.jpg" alt="A headset on a dark desk at night. Its microphone draws a thin orange sound wave towards the city lights." fetchpriority="high">
+  <div class="in">
+    <h1>Solve the request in one conversation</h1>
+    <p class="lead">An AI agent for contact centres. It answers on any channel, works out what the customer needs and completes the request. Your people step in where a person is needed.</p>
+    <div class="acts"><a class="btn" href="#system">See how it works</a><a class="btn line" data-link="contact" href="#contact" hidden>Ask for a demonstration</a></div>
+    <p class="small">In development. Our demonstration uses a fictional bank and synthetic customers.</p>
+  </div>
+</section>
+
+<style>
+.why .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,7vw,128px)}
+.why .t p{margin-top:28px;font-size:21px;line-height:1.5;color:var(--soft);max-width:30em}
+.why li{padding:30px 0;border-top:1.5px solid var(--ink)}.why li p{margin-top:10px;color:var(--soft);max-width:34em}
+@media(max-width:900px){.why .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="why"><div class="in">
+  <div class="t"><h2>Customers do not call to talk to a menu</h2>
+    <p>Most contact centres were built to handle calls. Menus sort them, queues hold them and scripts close them. The customer still has to explain the same problem twice.</p>
+    <p>We start from the other end: what does this person need, and has it been solved?</p></div>
+  <ul>
+    <li><h3>One request, every channel</h3><p>A request that starts on the web can continue on the phone without starting again.</p></li>
+    <li><h3>Understanding first</h3><p>The agent looks at recent events on the account before it says hello.</p></li>
+    <li><h3>A clear end</h3><p>Each contact closes with a result: done, answered, or passed to a named person.</p></li>
+  </ul>
+</div></section>
+
+<style>
+.system{background:var(--satin);padding-bottom:clamp(48px,6vw,96px)}
+.system .head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(32px,6vw,112px);align-items:end}.system .head p{color:var(--soft)}
+.frame{display:block;width:100%;border:0;background:var(--satin)}
+.system .frame{margin:clamp(32px,4vw,56px) calc(var(--gut)*-1) 0;width:calc(100% + var(--gut)*2);height:min(72vw,900px)}
+@media(max-width:900px){.system .head{grid-template-columns:minmax(0,1fr)}.system .frame{height:760px}}
+</style>
+<section class="system" id="system">
+  <div class="in head"><h2>One floor of agents. Everything else works for them.</h2>
+    <p>The agents stand in the centre. Models think for them, your company’s knowledge guides them, and a ledger records what they do. Press any key to see how the parts work together.</p></div>
+  <iframe class="frame" id="board" src="agent-board.html" title="Animated map of the system: agents, models, knowledge, learning, ledger and channels" loading="lazy"></iframe>
+</section>
+
+<style>
+.path{background:var(--ink);color:#fff}.path ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(56px,7vw,104px)}
+.path li{position:relative;padding:40px 24px 0 0}.path li::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--orange)}
+.path li::after{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--orange)}
+.path li:last-child::before{background:linear-gradient(90deg,var(--orange),transparent)}.path li:last-child::after{background:var(--orange)}
+.path li p{margin-top:12px;color:var(--pale);font-size:17px}
+@media(max-width:1060px){.path ol{grid-template-columns:minmax(0,1fr)}.path li{padding:0 0 40px 44px}.path li::before{left:7px;right:auto;top:8px;bottom:-8px;width:2px;height:auto}.path li:last-child::before{display:none}.path li::after{top:8px}}
+</style>
+<section class="path"><div class="in"><h2>How a contact travels</h2>
+  <ol>
+    <li><h3>Arrive</h3><p>The customer writes, calls or posts.</p></li>
+    <li><h3>Recognise</h3><p>The system finds the customer and prepares a short brief.</p></li>
+    <li><h3>Assign</h3><p>The orchestrator gives the contact to a free agent.</p></li>
+    <li><h3>Understand</h3><p>The agent listens and updates its view of the request with every sentence.</p></li>
+    <li><h3>Resolve</h3><p>It gives the answer or makes the transaction, within your rules.</p></li>
+    <li><h3>Record</h3><p>Every step goes into the ledger, and your own system makes the final check.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.mods{background:var(--satin);padding-inline:0;padding-bottom:0}.mods>.in{padding:0 var(--gut);max-width:calc(1480px + var(--gut)*2)}.mods .intro{margin-top:24px;color:var(--soft);max-width:38em}
+.tour{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);margin-top:clamp(32px,5vw,72px)}
+.stick{position:sticky;top:var(--head);height:calc(100vh - var(--head));display:flex;align-items:center;align-self:start;overflow:hidden}
+.stick .frame{aspect-ratio:4/3;-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.list{padding:0 var(--gut) 18vh clamp(24px,3vw,56px);max-width:640px}
+.list article{min-height:74vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}.list article.now{opacity:1}
+.list .name{font-size:17px;font-weight:600;color:#b83a0a;margin-bottom:12px}.list article>p:not(.name){margin-top:18px;color:var(--soft)}
+.list ul{margin-top:22px;display:grid;gap:12px}.list li{padding-left:26px;position:relative}.list li::before{content:"";position:absolute;left:0;top:.72em;width:14px;height:2px;background:var(--orange)}
+@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr)}.stick{height:auto;z-index:2;background:var(--satin);border-bottom:1px solid #d9dde0}.stick .frame{aspect-ratio:900/680;-webkit-mask:none;mask:none}.list{padding:0 var(--gut) 80px;max-width:none}.list article{min-height:0;padding:44px 0;opacity:1;justify-content:flex-start;scroll-margin-top:60vw}}
+</style>
+<section class="mods" id="modules">
+  <div class="in"><h2>Ten modules, one agent</h2><p class="intro">Scroll to move through the system. This is how it is designed. Its parts are being built and tested now.</p></div>
+  <div class="tour">
+    <div class="stick"><iframe class="frame" id="tour" src="agent-board.html#bare" title="The system map, moving to the module described in the text" loading="lazy" tabindex="-1"></iframe></div>
+    <div class="list">
+      <article data-f="entry"><p class="name">Channels</p><h3>Every door leads to the same agent</h3><p>Web, social media, calls and email come in. Outbound calls, SMS and voice alerts go out. Each channel has its own socket, so you connect the ones you use and keep your current phone provider.</p><ul><li>One stream of events for all channels</li><li>New channels added without changing the rest</li></ul></article>
+      <article data-f="entry"><p class="name">Recognition</p><h3>Know who is calling before the first word</h3><p>Recognition matches the phone number, account or message to a customer record. It then writes a short brief: who this is, what happened lately, and what the contact may be about.</p><ul><li>A first estimate of the reason, corrected as the customer speaks</li><li>Unknown contacts are marked as unknown, never guessed</li></ul></article>
+      <article data-f="entry"><p class="name">Orchestrator</p><h3>The right work to the right place</h3><p>The orchestrator watches the queue and the capacity. It assigns contacts, balances busy hours and hands a conversation to a person with its full history.</p><ul><li>The customer does not repeat the story after a handover</li><li>Your team sees the queue and can step in at any time</li></ul></article>
+      <article data-f="agents"><p class="name">Agents</p><h3>Open one, five or thirty at a time</h3><p>Each cell on the floor is an agent. Open more when demand rises and close them when it falls. Each agent carries one request from the first word to the result.</p><ul><li>Three states, always visible: off, open, at work</li><li>Grouped in clusters, for example by language, brand or type of request</li></ul></article>
+      <article data-f="models"><p class="name">Models</p><h3>One part talks. Another part thinks.</h3><p>A fast group of models keeps the conversation natural: voice, quick replies and understanding. A deep group works on the solution: reasoning, knowledge and data. The balancer between them decides when to speak, when to wait and when to think longer.</p><ul><li>Models can be changed like keys, without rebuilding the system</li><li>Designed to avoid silence while the answer is being prepared</li></ul></article>
+      <article data-f="knowledge"><p class="name">Workflows</p><h3>Your rules, in your words</h3><p>Policies, products, fees, process flows and training documents sit in one layer. The agent answers from these sources. A live status feed tells it about things happening now, such as an outage.</p><ul><li>Change a rule once and every agent follows it</li><li>Permission for a transaction comes from fixed rules, never from the language model</li></ul></article>
+      <article data-f="knowledge"><p class="name">Connections</p><h3>Built to join your systems</h3><p>This layer links the agents to your own software, so that a request can be completed and not only discussed. Each connection is agreed with you and opened one by one.</p></article>
+      <article data-f="learning"><p class="name">Learning</p><h3>Better with every tested version</h3><p>Models learn speech, contact reasons, tone and process steps here. Nothing goes live straight from training. Each new version is tested first, next to the one in use.</p><ul><li>Quality is scored on every contact, for AI and for people</li><li>Many similar contacts in a short time raise an early alert</li></ul></article>
+      <article data-f="learning"><p class="name">Data</p><h3>The customer’s history, ready when it is needed</h3><p>Records, accounts, contact history and the voice archive feed the agents and the learning area. Access follows your rules.</p></article>
+      <article data-f="ledger"><p class="name">Ledger</p><h3>Proof for every step</h3><p>Agents write each action to a time-stamped ledger. Transactions go to your system in batches, your system approves or returns them, and the agent calls the customer back if something is missing.</p><ul><li>Your system keeps the final word</li><li>A reconciliation report comes with each batch</li><li>Conversations and approvals are kept as evidence</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.test{background:var(--deep);color:#fff}.test .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,112px)}.test .head p{color:var(--pale);font-size:20px}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr 1.1fr;gap:clamp(36px,4.4vw,72px);margin-top:clamp(48px,6vw,96px);align-items:stretch}
+.flow>div{position:relative;display:grid;gap:16px;align-content:center}.flow>div:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:clamp(36px,4.4vw,72px);height:2px;background:var(--orange)}
+.box{padding:24px 26px;border:1.5px solid #46556c;border-radius:14px;background:var(--deep)}.box p{margin-top:6px;color:var(--pale);font-size:16px}.box.go{background:var(--orange);border-color:var(--orange);color:var(--ink)}.box.go p{color:var(--ink)}
+@media(max-width:1000px){.test .head,.flow{grid-template-columns:minmax(0,1fr)}.flow>div:not(:last-child)::after{left:32px;top:100%;width:2px;height:36px}}
+</style>
+<section class="test" id="testing"><div class="in">
+  <div class="head"><h2>First a twin, then your customers</h2><p>We build a twin of your contact centre and let it work on past contacts, away from your customers. Work moves to the agents one type of request at a time, and only when the numbers support it.</p></div>
+  <div class="flow">
+    <div><div class="box"><h3>Past contacts</h3><p>Recorded, and away from live customers</p></div></div>
+    <div><div class="box"><h3>Your team</h3><p>How people solved them</p></div><div class="box"><h3>The twin</h3><p>How the AI would solve them</p></div></div>
+    <div><div class="box"><h3>One standard</h3><p>Both are scored by the same rules: yours</p></div></div>
+    <div><div class="box go"><h3>Ready: goes live</h3><p>One type of request at a time</p></div><div class="box"><h3>Not ready: stays with people</h3><p>It also returns here if quality falls</p></div></div>
+  </div>
+</div></section>
+
+<style>
+.team{background:var(--orange)}.team h2{max-width:13ch;font-size:clamp(42px,6.6vw,104px);letter-spacing:-.04em;line-height:1.02}.team .lead{margin-top:28px;max-width:34em;font-size:21px;line-height:1.5}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(48px,6vw,88px)}.three li{border-top:2px solid currentColor;padding-top:24px}.three p{margin-top:10px}
+@media(max-width:800px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="team" id="team"><div class="in"><h2>Do not let your people go. Let them grow.</h2>
+  <p class="lead">The people who know your customers best are the people who answer them today. With 4WATCH Com their work moves forward.</p>
+  <ul class="three"><li><h3>Quality specialists</h3><p>Train and examine the AI agents.</p></li><li><h3>Experienced agents</h3><p>Take the conversations that need a person.</p></li><li><h3>Team leaders</h3><p>Run a floor of people and AI agents together.</p></li></ul>
+</div></section>
+
+<style>
+.prom .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(40px,6vw,112px)}.prom dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,64px)}.prom dt{text-wrap:balance;font-size:clamp(23px,1.9vw,30px);font-weight:500;line-height:1.2;letter-spacing:-.018em}.prom dd{margin:12px 0 0;color:var(--soft)}
+@media(max-width:900px){.prom .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.prom dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="prom"><div class="in"><h2>Four promises</h2>
+  <dl><div><dt>Permission comes from rules</dt><dd>The part that talks cannot approve a transaction.</dd></div><div><dt>A person is always reachable</dt><dd>The customer can ask for one at any time.</dd></div><div><dt>If the AI layer stops, the contact centre does not</dt><dd>Contacts go to your team’s queue.</dd></div><div><dt>Every contact can be checked</dt><dd>The record shows what was said, what was done and why.</dd></div></dl>
+</div></section>
+
+<style>
+.ask{background:#fff}.ask .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(48px,6vw,112px)}.ask .who li{padding:20px 0;border-top:1px solid var(--line)}.ask .who ul{margin-top:32px}.ask .who p{color:var(--soft);margin-top:4px}
+.ask h2{font-size:clamp(30px,2.9vw,44px)}details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}.qs{margin-top:32px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-size:21px;font-weight:500;letter-spacing:-.01em}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border:solid var(--orange);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-right:6px;transition:transform .2s}details[open] summary::after{transform:rotate(-135deg)}details p{padding:0 48px 26px 0;color:var(--soft);max-width:40em}
+@media(max-width:900px){.ask .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ask" id="questions"><div class="in">
+  <div class="who"><h2>Who it is for</h2><ul><li><h3>Contact centre operators</h3><p>Who want to add AI agents to the services they sell</p></li><li><h3>Banks</h3><p>With clear rules and many repeated requests</p></li><li><h3>Service companies</h3><p>With busy seasons, such as airports, hotels and tourism groups</p></li></ul></div>
+  <div><h2>Questions</h2><div class="qs">
+    <details open><summary>Is it in use today?</summary><p>Not yet. It is in development, and we are looking for first partners.</p></details>
+    <details><summary>Do we have to change our phone system?</summary><p>No. The design connects to your current provider.</p></details>
+    <details><summary>Where does our data go?</summary><p>That is agreed at the start of each project. The demonstration uses a cloud voice model and contains no real customer data.</p></details>
+    <details><summary>Which languages does it speak?</summary><p>Development started with Turkish.</p></details>
+    <details><summary>Can we try it?</summary><p>Yes, as a guided demonstration with a fictional bank. The next step is a twin built on your own past contacts.</p></details>
+  </div></div>
+</div></section>
+
+<style>
+.close{position:relative;color:#fff;background:var(--ink);min-height:min(86svh,900px);display:flex;align-items:center;overflow:hidden}.close .in{position:relative;width:100%}.close h2{max-width:12ch;font-size:clamp(40px,5.4vw,84px)}.close p{margin-top:24px;max-width:26em;font-size:21px;color:#dde3ea}
+@media(max-width:700px){.close::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(6,11,20,.62)}.close .in{z-index:2}}
+footer{background:var(--ink);color:var(--pale);padding:36px var(--gut);border-top:1px solid #26334a}footer .in{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;font-size:16px}footer img{height:20px}footer a{text-decoration:none}footer a:hover{color:#fff}footer span{margin-left:auto}
+@media(max-width:700px){footer span{margin-left:0;flex-basis:100%}}
+</style>
+<section class="close" id="contact"><img src="assets/closing.jpg" alt="Aerial view of a port city at night, with one orange line running along the coast to the horizon" loading="lazy">
+  <div class="in"><h2>Bring us your hardest type of request</h2><p>We will show you how an agent would handle it, and where a person should.</p>
+    <div class="acts"><a class="btn" data-link="contact" href="#contact" hidden>Ask for a demonstration</a><a class="btn line" href="#system">Watch the system again</a></div></div>
+</section>
+</main>
+<footer><div class="in"><img src="assets/logo-4watch-ai-white.svg" alt="4WATCH AI"><a data-link="products" href="../index.html">All products</a><span>Know where. Know when.</span></div></footer>
+
+<script>
+/* The only values to set when this page joins the site. Empty contact = the demonstration buttons stay hidden. */
+const SITE={products:"../index.html",contact:"../contact/index.html"};
+{
+ document.querySelectorAll("[data-link]").forEach(a=>{const u=SITE[a.dataset.link];a.hidden=!u;if(u)a.href=u});
+ const board=document.getElementById("board"),tour=document.getElementById("tour"),arts=[...document.querySelectorAll(".list article")];
+ let now="entry";const send=()=>tour.contentWindow.postMessage({board:"focus",value:now},"*");
+ addEventListener("message",e=>{if(e.data&&e.data.board==="height"&&e.source===board.contentWindow)board.style.height=Math.ceil(e.data.value)+"px"});
+ tour.addEventListener("load",()=>setTimeout(send,60));
+ const pick=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;arts.forEach(a=>a.classList.toggle("now",a===e.target));if(e.target.dataset.f!==now){now=e.target.dataset.f;send()}}),{rootMargin:matchMedia("(max-width:900px)").matches?"-66% 0px -30%":"-49% 0px -49%"});
+ arts.forEach(a=>pick.observe(a));arts[0].classList.add("now");
+}
+</script>
+</body>
+</html>

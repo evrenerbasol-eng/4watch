@@ -1,0 +1,13 @@
+
+.bar nav a{padding:10px 10px}.home.login{padding:0 14px;border:1px solid #2a5a52;border-radius:6px}.home.login:hover{border-color:var(--orange)}
+.others{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.facts dd em{display:block;margin-top:8px;font-style:normal;font-size:14px;color:var(--orange)}.facts dt a{color:inherit;text-decoration:none}.facts dt a:hover{color:var(--orange)}
+.end .join{max-width:34em;margin:22px 0 22px;font-size:clamp(17px,1.4vw,21px);color:#dcebe6}.end p .btn{display:inline-flex}
+.hero.short{min-height:62svh}
+.cards,.how ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}.cards{padding:clamp(64px,9vw,140px) var(--gut);background:var(--paper,#e3f7ee);color:#071a1f}.cards h2{font-size:clamp(24px,2.4vw,34px);margin-bottom:16px}.cards p{font-size:18px;line-height:1.5;color:#164039}.cards .big a{font-size:clamp(20px,2vw,28px);color:#071a1f}
+.how{padding:clamp(64px,9vw,140px) var(--gut);background:#0b2b2c}.how h2{margin-bottom:clamp(28px,4vw,56px)}.how ul{list-style:none;padding:0;margin:0}.how li{padding-top:22px;border-top:2px solid var(--orange)}.how h3{font-size:22px;margin-bottom:10px}.how p{color:#b5d4cb;font-size:17px;line-height:1.5}
+.access{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(28px,6vw,120px);align-items:start;padding:clamp(64px,9vw,140px) var(--gut);background:#071a1f}.access p{margin-top:18px;max-width:30em;font-size:18px;line-height:1.5;color:#b5d4cb}
+.access form{display:grid;gap:16px;padding:28px;border:1px solid #2a5a52;border-radius:10px;background:#0b2b2c}.access label{display:grid;gap:8px;font-size:14px;color:#b5d4cb}.access input{height:46px;border-radius:6px;border:1px solid #2a5a52;background:#071a1f}.access button{justify-self:start;cursor:pointer;border:0;font:inherit}.access output{font-size:15px;line-height:1.45;color:#ff8a5c}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;padding:36px var(--gut);background:#051216;border-top:1px solid #163a38;font-size:15px;color:#b5d4cb}.foot .logo svg{height:16px}.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-right:auto}.foot a{color:#b5d4cb;text-decoration:none}.foot a:hover{color:#fff}
+@media(max-width:1280px){.bar nav a{padding:10px 7px;font-size:14px}.home{font-size:14px}}
+@media(max-width:900px){.cards,.how ul,.access{grid-template-columns:minmax(0,1fr)}.homes .home:first-child{display:none}}
