@@ -4,3 +4,7 @@
 .only-login{display:inline-flex}[data-stage="complete"] .only-login{display:none}
 .restart{text-decoration:none}
 @media (max-width:720px){.top-actions .only-login{display:inline-flex}[data-stage="complete"] .top-actions .only-login{display:none}.top-actions .top-link{white-space:nowrap}}
+
+#to-login,[data-stage="complete"] #to-login,.only-login{display:none!important}
+.top-link.ask{border-color:#ff702f;color:#fff}.top-link.ask:hover{background:#ff702f;color:#071a1f}
+@media (max-width:720px){.top-actions .top-link.ask{display:inline-flex;white-space:nowrap;font-size:12px;padding:0 10px;min-height:32px}}

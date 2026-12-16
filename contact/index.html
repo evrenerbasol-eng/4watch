@@ -1,10 +1,35 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4WATCH Contact</title><meta name="description" content="Contact 4WATCH AI for demonstrations, joint development and client access."><link rel="icon" href="../assets/four.svg" type="image/svg+xml"><link rel="stylesheet" href="../product/fonts.css"><link rel="stylesheet" href="../product/product.css"><link rel="stylesheet" href="../product/public.css"></head><body>
-<header class="bar"><a class="logo" href="../index.html" aria-label="4WATCH AI"><svg viewBox="0 0 1321 216" aria-hidden="true"><use href="../assets/4watch.svg#word"/></svg><span>AI</span></a><nav aria-label="Pages"><a href="../ai/index.html">AI</a><a href="../marine/index.html">Marine</a><a href="../health/index.html">Health</a><a href="../energy/index.html">Energy</a><a href="../com/index.html">Com</a><a href="../cities/index.html">Cities</a><a href="../finance/index.html">Finance</a><a class="corp" href="../corporate/index.html">Corporate</a></nav><span class="homes"><a class="home" href="../contact/index.html">Contact</a><a class="home" href="../index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Systems</a><a class="home login" href="../index.html#login"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v14h-6M3 10h10m-4-4 4 4-4 4"/></svg>Client login</a></span></header>
-<main id="top"><section class="hero short"><img src="../ai/img/hero.jpg" alt="" fetchpriority="high"><div><h1>Start with one question</h1><p class="lead">Tell us the decision where time matters most to you. We will answer with what we can show today and what we would build together.</p></div></section>
-<section class="cards"><div><h2>Demonstrations</h2><p>Marine can be shown as a working demonstration. For the other fields we walk you through the design and the parts that run today.</p></div>
-<div><h2>Joint development</h2><p>For Cities, Finance and data centre energy we are looking for partners who bring a real question and the data behind it.</p></div>
-<div><h2>Write to us</h2><p>Please reach us through the person who introduced you to 4WATCH. A direct address will be published here shortly.</p></div></section>
-<section class="access" id="access"><div><h2>Client and partner login</h2><p>Access to the 4WATCH systems is by invitation. For access and demonstrations, please contact us.</p></div>
-<p><a class="btn" href="../index.html#login">Go to the login page</a></p></section></main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4WATCH Contact</title><meta name="description" content="Ask 4WATCH AI for a demonstration or a proof of concept."><link rel="icon" href="../assets/four.svg" type="image/svg+xml"><link rel="stylesheet" href="../product/fonts.css"><link rel="stylesheet" href="../product/product.css"><link rel="stylesheet" href="../product/public.css"></head><body>
+<header class="bar"><a class="logo" href="../index.html" aria-label="4WATCH AI"><svg viewBox="0 0 1321 216" aria-hidden="true"><use href="../assets/4watch.svg#word"/></svg><span>AI</span></a><nav aria-label="Pages"><a href="../ai/index.html">AI</a><a href="../marine/index.html">Marine</a><a href="../health/index.html">Health</a><a href="../energy/index.html">Energy</a><a href="../com/index.html">Com</a><a href="../cities/index.html">Cities</a><a href="../finance/index.html">Finance</a><a class="corp" href="../corporate/index.html">Corporate</a></nav><span class="homes"><a class="home" href="../contact/index.html">Contact</a><a class="home" href="../index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Systems</a><a class="home login" href="../contact/index.html#form">Ask for a demo</a></span></header>
+<main id="top"><section class="hero short"><img src="../ai/img/hero.jpg" alt="" fetchpriority="high"><div><h1>Ask for a demo or a proof of concept</h1><p class="lead">Every 4WATCH system is shaped around one real question. Tell us yours. We will show what runs today and propose a proof of concept on your own case.</p></div></section>
+<section class="cards"><div><h2>Demonstration</h2><p>We walk you through the system in a live session and answer your questions on the spot.</p></div>
+<div><h2>Proof of concept</h2><p>A short, bounded project on one question of yours, with a result you can measure before you decide anything larger.</p></div>
+<div><h2>Joint development</h2><p>For Cities, Finance and data centre energy we are looking for partners who bring a real question and the data behind it.</p></div></section>
+<section class="access" id="form"><div><h2>Write to us</h2><p>Leave your details and a few lines about what you would like to see. We reply within two working days.</p><p class="tel">Or call us<br><a href="tel:+905424238839">+90 542 423 88 39</a></p></div>
+<form id="ask" data-key="" novalidate><label>Your name<input name="name" type="text" autocomplete="name" required></label><label>Organisation<input name="organisation" type="text" autocomplete="organization"></label><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+<label>I am interested in<select name="interest"><option>A demonstration</option><option>A proof of concept</option><option>Joint development</option><option>Something else</option></select></label>
+<label>Field<select name="field"><option>Marine</option><option>Health</option><option>Energy and data centres</option><option>Communications</option><option>Cities and earth observation</option><option>Banking and finance</option><option>Other</option></select></label>
+<label class="wide">Your question<textarea name="message" rows="5" required></textarea></label><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+<button class="btn" type="submit">Send request</button><output aria-live="polite"></output></form></section></main>
+<script>
+(() => {
+  const form = document.getElementById('ask'), out = form.querySelector('output'), button = form.querySelector('button');
+  const say = (text, bad) => { out.textContent = text; out.classList.toggle('bad', !!bad); };
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.name.value.trim() || !form.message.value.trim() || !/^\S+@\S+\.\S+$/.test(form.email.value.trim())) return say('Please fill in your name, a valid e-mail and your question.', true);
+    if (!form.dataset.key) return say('The form is being connected. Please call us on +90 542 423 88 39 for now.', true);
+    const data = Object.fromEntries(new FormData(form));
+    data.access_key = form.dataset.key; data.subject = '4WATCH website: ' + data.interest + ' / ' + data.field; data.from_name = '4WATCH website';
+    button.disabled = true; say('Sending…');
+    try {
+      const reply = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const result = await reply.json();
+      if (!result.success) throw new Error();
+      form.reset(); say('Thank you. Your request has reached us and we will reply within two working days.');
+    } catch (error) { say('The request could not be sent. Please try again or call us on +90 542 423 88 39.', true); }
+    button.disabled = false;
+  });
+})();
+</script>
 <footer class="foot"><a class="logo" href="../index.html" aria-label="4WATCH AI home"><svg viewBox="0 0 1321 216" aria-hidden="true"><use href="../assets/4watch.svg#word"/></svg><span>AI</span></a><nav aria-label="All pages"><a href="../ai/index.html">AI</a><a href="../marine/index.html">Marine</a><a href="../health/index.html">Health</a><a href="../energy/index.html">Energy</a><a href="../com/index.html">Com</a><a href="../cities/index.html">Cities</a><a href="../finance/index.html">Finance</a><a href="../corporate/index.html">Corporate</a><a href="../contact/index.html">Contact</a></nav><span>Know where. Know when.</span></footer><script src="../product/product.js"></script></body></html>

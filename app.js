@@ -725,6 +725,5 @@
   else {
     window.WatchLauncher.clear();
     scheduleAmbient(TIMING.firstAmbient);
-    openLogin();
   }
 })();

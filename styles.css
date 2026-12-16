@@ -315,7 +315,7 @@ button:focus-visible { outline: 2px solid #80eeba; outline-offset: 4px; }
   .cursor-blink { display: none; }
 }
 
-/* T-012 (Evren, 14 Ara): giriş ekranı her ekran boyutunda tüm pencereyi kaplar. */
+/* The entry screen fills the window at every size. */
 @media (min-width:721px) {
   .experience { width: calc(100vw - 48px); max-width: none; margin: 24px auto; min-height: calc(100vh - 48px); display: flex; flex-direction: column; }
   .display { flex: 1 1 auto; min-height: calc(100vh - 190px); }
