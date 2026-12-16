@@ -7,7 +7,9 @@
   const workspace = window.RASATWorkspace, access = window.WatchAccess;
   const { products } = WatchSystems;
   // Marine opens the application. The others open their product pages.
-  const PAGES = { overview: './ai/index.html', marine: './marine/index.html', health: './health/index.html', com: './com/index.html', energy: './energy/index.html', cities: './cities/index.html', finance: './finance/index.html' };
+  const PAGES_ALL = { overview: './ai/index.html', marine: './marine/index.html', health: './health/index.html', com: './com/index.html', energy: './energy/index.html', cities: './cities/index.html', finance: './finance/index.html' };
+  // A signed-in account opens the Marine application; a visitor opens the Marine page.
+  const PAGES = new Proxy(PAGES_ALL, { get: (all, key) => key === 'marine' && window.RASATSession.signedIn() ? undefined : all[key] });
   const details = {
     marine: 'See how currents carry a drifting sensor and how its position changes over time.',
     energy: 'Compare generation with demand and explore how a shift in either could affect supply.',

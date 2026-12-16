@@ -11,6 +11,7 @@
   <link rel="icon" href="./assets/four.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   
+  <link rel="stylesheet" href="./workspace.css">
   <link rel="stylesheet" href="./systems.css">
   <link rel="stylesheet" href="./brand.css">
   <link rel="stylesheet" href="./landing.css">
@@ -29,7 +30,7 @@
   <header class="topbar">
     <svg class="signed-brand" viewBox="0 0 1640 216" role="img" aria-label="4WATCH AI"><use href="./assets/4watch.svg#signature"/></svg>
     
-    <div class="top-actions"><a class="top-link" href="./corporate/index.html">Corporate</a><a class="top-link" href="./contact/index.html">Contact</a><a class="top-link ask" href="./contact/index.html#form">Ask for a POC or demo</a><button class="top-link" id="to-login" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v14h-6M3 10h10m-4-4 4 4-4 4"/></svg>Login</button><a class="top-link only-login" href="./index.html" onclick="history.replaceState(null,'',location.pathname);location.reload();return false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Back to products</a><span class="top-separator"></span><span class="online-pip"></span><span>LIVING WORLD MODELLING</span><span class="top-separator"></span><span id="top-clock">00:00:00</span></div>
+    <div class="top-actions"><a class="top-link" href="./corporate/index.html">Corporate</a><a class="top-link" href="./contact/index.html">Contact</a><a class="top-link ask" href="./contact/index.html#form">Ask for a POC or demo</a><button class="top-link" id="to-login" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v14h-6M3 10h10m-4-4 4 4-4 4"/></svg>Demo login</button><button class="top-link only-signed" id="to-logout" type="button">Log out</button><a class="top-link only-login" href="./index.html" onclick="history.replaceState(null,'',location.pathname);location.reload();return false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Back to products</a><span class="top-separator"></span><span class="online-pip"></span><span>LIVING WORLD MODELLING</span><span class="top-separator"></span><span id="top-clock">00:00:00</span></div>
   </header>
 
   <div class="display">
@@ -107,14 +108,70 @@
   </header>
 </main>
 
+<main id="workspace-view" class="workspace-view hidden" hidden aria-label="4WATCH Marine">
+  <header class="workspace-header">
+    <a class="system-back" href="#systems" aria-label="Back to systems" data-label="back">
+      <svg class="four-squares" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
+      <span data-copy="systems">Systems</span>
+    </a>
+    <div class="product-brand" id="workspace-brand" tabindex="-1" role="heading" aria-level="1" aria-label="4WATCH Marine">
+      <svg viewBox="0 0 1321 216" aria-hidden="true"><use href="./assets/4watch.svg#word"/></svg><span>Marine</span>
+    </div>
+    <div class="workspace-account">
+      <a class="about-box" href="./marine/index.html">About 4WATCH Marine <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#diagonal"/></svg></a><span class="workspace-user" id="workspace-user"></span>
+      <button class="workspace-logout" id="workspace-logout" type="button" data-logout><span data-copy="logout">Log out</span><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#out"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace-toolbar" role="toolbar" aria-label="Grid view controls">
+    <div class="workspace-title-group">
+      <span class="workspace-view-number" aria-hidden="true">01</span>
+      <h1 id="workspace-title" tabindex="-1">WORKSPACE</h1>
+      <span class="workspace-view-note">MAP GRID</span>
+    </div>
+    <div class="workspace-controls">
+      <div class="workspace-size-control" role="group" aria-label="Grid cell size in screen pixels">
+        <span class="workspace-control-label" id="workspace-size-label">CELL <span>PX</span></span>
+        <div class="workspace-segmented" aria-labelledby="workspace-size-label">
+          <button type="button" data-cell-size="40" aria-pressed="false" aria-label="40 pixel grid cells">40</button>
+          <button type="button" data-cell-size="64" aria-pressed="true" aria-label="64 pixel grid cells">64</button>
+          <button type="button" data-cell-size="88" aria-pressed="false" aria-label="88 pixel grid cells">88</button>
+        </div>
+      </div>
+      <span class="workspace-control-divider" aria-hidden="true"></span>
+      <div class="workspace-zoom" role="group" aria-label="Visual grid zoom">
+        <button id="workspace-zoom-out" type="button" aria-label="Zoom grid out">−</button>
+        <output id="workspace-zoom-value" aria-live="polite">100%</output>
+        <button id="workspace-zoom-in" type="button" aria-label="Zoom grid in">+</button>
+      </div>
+      <button id="workspace-reset" class="workspace-reset" type="button" aria-label="Reset grid view">RESET <span aria-hidden="true">↺</span></button>
+      <button id="workspace-grid-toggle" class="workspace-grid-toggle" type="button" aria-pressed="true" aria-label="Show grid lines"><span class="workspace-grid-icon" aria-hidden="true"></span> GRID</button>
+    </div>
+  </div>
+
+  <section id="workspace-grid" class="workspace-grid" aria-label="Empty map grid; no geographic layer loaded" data-grid-visible="true" data-cell-size="64" data-zoom="100">
+    <div id="workspace-map-layer" class="workspace-map-layer" data-loaded="false" aria-hidden="true"></div>
+    <div class="workspace-map-placeholder" id="workspace-map-placeholder">
+      <span class="workspace-placeholder-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <p>MAP LAYER NOT LOADED</p>
+    </div>
+    <div class="workspace-scroll-hint" aria-hidden="true">SCROLL TO EXPLORE <span>↓</span></div>
+    <div class="workspace-grid-edge" aria-hidden="true"></div>
+  </section>
+  <p class="sr-only" id="workspace-announcer" role="status" aria-live="polite"></p>
+</main>
+<script src="./core/config.js" defer></script>
+<script src="./core/session.js" defer></script>
 <script src="./core/session-public.js" defer></script>
+<script src="./core/data-provider.js" defer></script>
 
 <script src="./core/systems.js" defer></script>
 
+<script src="./workspace.js" defer></script>
 <script src="./time-field.js" defer></script>
 <script src="./launcher.js" defer></script>
   <script src="./traces.js" defer></script>
 <script src="./app.js" defer></script>
+<script src="./map-bridge.js" defer></script>
 
 </body>
 </html>

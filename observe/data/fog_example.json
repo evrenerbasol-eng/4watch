@@ -1,0 +1,43 @@
+{
+ "schema": "rasat.marine.knowledge_example/0",
+ "generated": "2026-12-14T09:46:50Z",
+ "source": "tools/build_fog_example.py (seed 20261214)",
+ "status": "VARSAYIM",
+ "assumptions": [
+  "Görsel örnek: sis kümeleri sabit tohumlu rastgele yerleştirildi; ölçüm veya simülasyon değildir.",
+  "Gerçek bilgi katmanı T-010 (SİMÜLASYON) ile gelecek."
+ ],
+ "data": {
+  "veil": {
+   "image": "data/fog_example.png",
+   "bounds": [
+    48.0,
+    10.0,
+    68.0,
+    30.0
+   ]
+  },
+  "patches": [
+   {
+    "lon": 62.01,
+    "lat": 21.04
+   },
+   {
+    "lon": 60.37,
+    "lat": 23.19
+   },
+   {
+    "lon": 60.19,
+    "lat": 20.76
+   },
+   {
+    "lon": 59.17,
+    "lat": 24.46
+   },
+   {
+    "lon": 62.26,
+    "lat": 23.13
+   }
+  ]
+ }
+}

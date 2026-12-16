@@ -30,7 +30,7 @@ const WatchSystems = (() => {
     for (let i = keys.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
     return keys.map((key, n) => ({ key, index: cells[n] }));
   }
-  function forAccount(session, grants = new Map([['guest', demoProducts]])) {
+  function forAccount(session, grants = new Map([['guest', demoProducts], [session.canonicalUsername, demoProducts]])) {
     function allowed(account) {
       if (!account?.username) return [];
       const keys = grants.get(account.username);

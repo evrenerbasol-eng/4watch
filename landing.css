@@ -20,3 +20,9 @@
 @keyframes flow-scan{from{transform:translateX(-4px)}to{transform:translateX(204px)}}
 [data-motion="paused"] .tile.shot-live .tile-back,[data-motion="paused"] .flow *{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.tile.shot-live .tile-back,.flow path,.flow .scan{animation:none}}
+
+html #experience[data-stage="complete"] #to-login{display:inline-flex!important}
+html #experience:not([data-stage="complete"]) .only-login{display:inline-flex!important}
+html[data-signed] #experience #to-login{display:none!important}
+.only-signed{display:none}html[data-signed] #experience[data-stage="complete"] .only-signed{display:inline-flex}
+@media (max-width:720px){html #experience[data-stage="complete"] .top-actions #to-login{font-size:12px;padding:0 10px;min-height:32px;white-space:nowrap}}

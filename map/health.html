@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4WATCH · Sea health</title>
+<style>
+:root{--bg:#05080b;--bar:#061B21;--line:#223042;--ink:#e6edf3;--mut:#8b98a8;--acc:#56DDA0}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.4 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+#grid{position:fixed;left:0;right:0;top:0;bottom:58px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#000}
+.pane{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:#03070b;outline:1px solid transparent}
+.pane.alert{outline-color:rgba(224,96,31,.55)}
+.bar{height:30px;flex:none;display:flex;align-items:center;gap:10px;padding:0 10px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap;overflow:hidden}
+.bar .dot{width:8px;height:8px;border-radius:50%;background:#5fd3ff;flex:none}.pane.alert .bar .dot{background:#ff4d4d;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.25}}
+.bar b{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.bar select{background:transparent;color:var(--ink);border:0;font:600 11.5px "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:0;max-width:220px}
+.bar select option{background:#061B21;text-transform:none}
+.bar .tc{font-family:"IBM Plex Mono",monospace;color:#ffcf5d}
+.bar .k{margin-left:auto;font-family:"IBM Plex Mono",monospace;color:var(--mut);display:flex;gap:12px}.bar .k i{font-style:normal;color:var(--ink)}
+iframe{flex:1;width:100%;border:0;display:block;background:#03070b}
+.wait{position:absolute;inset:30px 0 0 0;display:grid;place-items:center;color:var(--mut);font-size:12px;pointer-events:none}
+#tx{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:14px;padding:0 14px;background:var(--bar);border-top:1px solid var(--line)}
+#tx a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:4px 10px;white-space:nowrap}#tx a:hover{border-color:var(--acc)}
+#play{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#0c2a30;color:var(--ink);cursor:pointer;font-size:13px}
+.sc{flex:1;position:relative;height:34px;min-width:260px}.sc input{position:absolute;left:0;right:0;top:4px;width:100%;margin:0;accent-color:var(--acc)}
+.ticks{position:absolute;left:0;right:0;top:22px;height:12px;font:10.5px "IBM Plex Mono",monospace;color:var(--mut)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+#tcode{font:500 18px "IBM Plex Mono",monospace;min-width:190px;color:#ffcf5d}#tcode small{display:block;font-size:11px;color:var(--mut)}
+.leg{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:11px}.leg div{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgb(55,30,12),rgb(120,45,18),rgb(205,48,36),rgb(238,128,58),rgb(244,208,88),rgb(132,192,92),rgb(26,152,80))}
+.tg{display:flex;align-items:center;gap:5px;color:var(--mut);font-size:12px;white-space:nowrap}
+select.sp{background:#0c2a30;color:var(--ink);border:1px solid var(--line);border-radius:6px;font:12px "IBM Plex Sans",sans-serif;padding:3px}
+#hov{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);background:rgba(13,21,29,.95);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:12px "IBM Plex Mono",monospace;display:none;z-index:5;white-space:nowrap}
+#info{position:fixed;right:14px;bottom:66px;width:520px;max-height:70vh;overflow:auto;background:rgba(13,21,29,.97);border:1px solid var(--line);border-radius:8px;padding:12px 14px;z-index:6;display:none;font-size:12px}
+#info h3{margin:0 0 6px;font-size:13px}#info table{border-collapse:collapse;width:100%}#info td{padding:3px 4px;border-bottom:1px solid #1a2532;vertical-align:top}#info td:first-child{color:var(--mut);width:120px}
+#info .note{color:#ffcf5d;margin-top:8px}
+@media(max-width:1300px){.leg,.tg{display:none}#tcode{min-width:130px;font-size:15px}.bar .k{gap:8px;font-size:11px}}
+@media(max-width:1100px){.ticks span:nth-child(2){display:none}}
+button.ib{background:#0c2a30;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:4px 10px;cursor:pointer;font:12px "IBM Plex Sans",sans-serif}
+</style></head><body>
+<div id="grid">
+ <div class="pane alert" data-i="0"><div class="bar"><span class="dot"></span><b>Alert · live</b><span class="k" id="k0"><span>spill drill and network run here</span></span></div><iframe id="f0" title="Alert screen" src="index.html?pane=alert"></iframe></div>
+ <div class="pane" data-i="1"><div class="bar"><span class="dot"></span><select data-i="1"></select><span class="tc" id="c1"></span><span class="k" id="k1"></span></div><iframe id="f1" title="Sea health view 2"></iframe><div class="wait" id="w1">loading the map…</div></div>
+ <div class="pane" data-i="2"><div class="bar"><span class="dot"></span><select data-i="2"></select><span class="tc" id="c2"></span><span class="k" id="k2"></span></div><iframe id="f2" title="Sea health view 3"></iframe><div class="wait" id="w2">loading the map…</div></div>
+ <div class="pane" data-i="3"><div class="bar"><span class="dot"></span><select data-i="3"></select><span class="tc" id="c3"></span><span class="k" id="k3"></span></div><iframe id="f3" title="Sea health view 4"></iframe><div class="wait" id="w3">loading the map…</div></div>
+</div>
+<div id="hov"></div>
+<div id="info"><h3>How the sea-health views are computed (v0, assumptions marked)</h3><table id="asm"></table><div class="note">Currents: one month (November 2026) repeated, so the monsoon is not in yet. Ship traffic: satellite AIS 2011–12; discharge season: Sentinel-1 slicks 2022–25. Numbers are scenarios, not predictions: they rank where pollution gathers and show the gap 4WATCH makes. A spill placed on the alert screen is added to both futures (with 4WATCH, detection takes part of it out; more if its alert reached land).</div></div>
+<div id="tx">
+ <a href="index.html">← Live map</a>
+ <button id="play" title="Play / pause">▶</button>
+ <div id="tcode">now<small>20 Nov 2026</small></div>
+ <div class="sc"><input type="range" id="fr" min="0" max="169" value="0" step="1" aria-label="Forecast time"><div class="ticks" id="ticks"></div></div>
+ <select class="sp" id="spd" title="Playback speed"><option value="4">slow</option><option value="9" selected>normal</option><option value="18">fast</option></select>
+ <label class="tg"><input type="checkbox" id="lnk" checked>move maps together</label>
+ <div class="leg"><span>0</span><div></div><span>100 health</span></div>
+ <button class="ib" id="ib">How it is computed</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const VIEWS={obs:'Last 72 h · what we know',truth:'Last 72 h · what is really there',wl0:'Without 4WATCH',wl1:'With 4WATCH',gain:'Gain from 4WATCH',tr0:'Getting worse? · without',tr1:'Getting worse? · with'};
+const VIEW=[null,'obs','wl0','wl1'];
+const HST=[[0,[55,30,12]],[20,[120,45,18]],[40,[205,48,36]],[55,[238,128,58]],[70,[244,208,88]],[85,[132,192,92]],[100,[26,152,80]]];
+const hRGB=h=>{h=Math.max(0,Math.min(100,h));for(let k=1;k<HST.length;k++)if(h<=HST[k][0]){const a=HST[k-1],b=HST[k],f=(h-a[0])/(b[0]-a[0]);return a[1].map((v,q)=>Math.round(v+(b[1][q]-v)*f))}return HST[6][1]};
+const hCol=h=>'rgba('+hRGB(h).join(',')+','+(h>=95?.42:Math.min(.88,.6+(95-h)/95*.3)).toFixed(2)+')';
+let D=null,FX=null,NB=0,MED=[],F=0,playing=false,acc=0,lastT=0,SPILL=null,DELTA=null,HOV=-1;const READY=[false,false,false,false];
+const NOW=Date.UTC(2026,10,20);const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const wk=f=>f===0?0:FX.FR[f-1];
+function tlabel(f){const w=wk(f);if(!w)return['now','20 Nov 2026 · last 72 h'];const d=new Date(NOW+w*7*864e5),ds=d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear();
+ let s;if(w<5)s='+'+w+' week'+(w>1?'s':'');else if(w<52)s='+'+Math.round(w/4.345)+' months';else{const y=Math.floor(w/52),m=Math.round((w-52*y)/4.345);s='+'+y+' y'+(m?' '+m+' m':'')}return[s,ds]}
+function b64u8(s){const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+// values of one worldline at frame f, with the spill drill added
+function vals(wl,f){const out=new Float32Array(NB);if(f===0){for(let k=0;k<NB;k++)out[k]=D.H_now[k];return out}const M=MED[wl],o=(f-1)*NB;for(let k=0;k<NB;k++)out[k]=M[o+k];
+ if(DELTA)for(let k=0;k<NB;k++)out[k]=Math.max(0,Math.min(100,out[k]+DELTA[wl][f-1][k]));return out}
+function content(v,f){const fl=new Array(NB).fill(null),lb=new Array(NB).fill(''),g=[],r=[];let kpi='';
+ if(v==='obs'){const b=D.board;let oil=0,pend=0,uns=0;const sp=new Map();if(SPILL&&SPILL.aff)for(const[n,h]of SPILL.aff)sp.set(n,h);
+  for(let k=0;k<NB;k++){let P=b.P[k];const s=sp.get(k);
+   if(s!==undefined&&SPILL.known){P=Math.max(P,.95)}
+   if(s!==undefined&&SPILL.det&&!SPILL.known){r.push(k);pend++;fl[k]='rgba(95,211,255,.28)';lb[k]='?';continue}else if(b.pend[k]){r.push(k);pend++}
+   if(s!==undefined&&SPILL.known){fl[k]=hCol(Math.min(s,100-P*100));lb[k]=Math.round(P*100)+'%';oil++;continue}
+   if(P>=.05){fl[k]=hCol(100-P*100);lb[k]=Math.round(P*100)+'%';if(P>.5)oil++}
+   else if(b.conf[k]<.1){g.push(k);uns++}
+   else{fl[k]=hCol(b.health[k]);lb[k]=String(Math.round(b.health[k]))}}
+  kpi='<span>oil &gt;50 % <i>'+oil+'</i></span><span>sensed, on its way <i>'+pend+'</i></span><span>unseen <i>'+uns+'</i></span>'}
+ else if(v==='truth'){const b=D.board;let n=0,kn=0;const sp=new Map();if(SPILL&&SPILL.aff)for(const[q,h]of SPILL.aff)sp.set(q,h);
+  for(let k=0;k<NB;k++){const s=sp.get(k);if(s!==undefined){fl[k]=hCol(Math.min(s,b.health[k]));lb[k]=String(Math.round(Math.min(s,b.health[k])));n++;if(SPILL.known)kn++;continue}
+   if(b.truth[k]){fl[k]=hCol(Math.min(25,b.health[k]));lb[k]='oil';n++;if(b.P[k]>.5)kn++}else{fl[k]=hCol(b.health[k]);lb[k]=String(Math.round(b.health[k]))}}
+  kpi='<span>boxes with oil <i>'+n+'</i></span><span>of which known on land <i>'+kn+'</i></span>'}
+ else if(v==='wl0'||v==='wl1'){const x=vals(v==='wl1'?1:0,f);let s=0,lo=100,n60=0;for(let k=0;k<NB;k++){fl[k]=hCol(x[k]);lb[k]=String(Math.round(x[k]));s+=x[k];lo=Math.min(lo,x[k]);if(x[k]<60)n60++}
+  kpi='<span>mean <i>'+(s/NB).toFixed(1)+'</i></span><span>under 60 <i>'+n60+'</i></span><span>worst <i>'+Math.round(lo)+'</i></span>'}
+ else if(v==='gain'){const a=vals(0,f),c=vals(1,f);let n=0,mx=0;for(let k=0;k<NB;k++){const d=c[k]-a[k];if(d>=1){const t=Math.min(1,d/25);fl[k]='rgba('+Math.round(30+20*t)+','+Math.round(120+90*t)+','+Math.round(140+115*t)+','+(.35+.5*t).toFixed(2)+')';lb[k]='+'+Math.round(d);n++}else if(d<=-1){fl[k]='rgba(205,48,36,.6)';lb[k]=String(Math.round(d))}else fl[k]='rgba(26,152,80,.16)';mx=Math.max(mx,d)}
+  kpi='<span>boxes better by ≥1 <i>'+n+'</i></span><span>best gain <i>+'+Math.round(mx)+'</i></span>'}
+ else{const wl=v==='tr1'?'1':'0',T=D.wl[wl].trend;let n=0;for(let k=0;k<NB;k++){const t=T[k];fl[k]=t<-1.5?'rgba(120,45,18,.85)':t<-.3?'rgba(205,48,36,.75)':t<.3?'rgba(90,104,120,.35)':t<1.5?'rgba(132,192,92,.6)':'rgba(26,152,80,.75)';if(Math.abs(t)>=.3)lb[k]=(t>0?'+':'')+t.toFixed(1);if(t<-.3)n++}
+  kpi='<span>still getting worse after year 5 <i>'+n+'</i></span>'}
+ return{f:fl,l:lb,g,r,kpi}}
+function send(i){const v=VIEW[i];if(!v||!READY[i]||!D)return;const c=content(v,F);$('f'+i).contentWindow.postMessage({rasat2:1,kind:'hp',f:c.f,l:c.l,g:c.g,r:c.r},'*');$('k'+i).innerHTML=c.kpi;
+ $('c'+i).textContent=v==='obs'||v==='truth'?'now':v.startsWith('tr')?'years 5→10, points a year':tlabel(F)[0]}
+function sendAll(){for(let i=1;i<4;i++)send(i);const[a,b]=tlabel(F);$('tcode').innerHTML=a+'<small>'+b+'</small>';hov()}
+function bcast(m,skip){for(let i=0;i<4;i++)if(i!==skip&&$('f'+i).contentWindow)$('f'+i).contentWindow.postMessage(Object.assign({rasat2:1},m),'*')}
+function hov(){const e=$('hov');if(HOV<0||!D||HOV>=NB){e.style.display='none';return}const b=D.boxes[HOV],a=vals(0,F),c=vals(1,F),bd=D.board;
+ e.innerHTML=b[1].toFixed(2)+'°N '+b[0].toFixed(2)+'°E · now '+Math.round(D.H_now[HOV])+' · chance of oil now '+Math.round(bd.P[HOV]*100)+'%'+(F?' · '+tlabel(F)[0]+': without '+Math.round(a[HOV])+', with '+Math.round(c[HOV]):'')+' · ship traffic '+(D.share[HOV]/100).toFixed(2)+'% · caught '+Math.round(D.pc[HOV]*100)+'%';e.style.display='block'}
+// --- spill drill on the alert screen -> both futures (deterministic run with and without the pulse; the difference is added to the forecast)
+let CSR=null,BASE=null;
+function csr(o){const n=NB,cnt=new Int32Array(n+1);for(const i of o.i)cnt[i+1]++;for(let i=0;i<n;i++)cnt[i+1]+=cnt[i];const col=new Int32Array(o.i.length),val=new Float64Array(o.i.length),pos=cnt.slice(0,n);o.i.forEach((i,q)=>{const p=pos[i]++;col[p]=o.j[q];val[p]=o.v[q]});return{ptr:cnt,col,val}}
+function mv(M,x){const y=new Float64Array(NB);for(let i=0;i<NB;i++){let s=0;for(let p=M.ptr[i];p<M.ptr[i+1];p++)s+=M.val[p]*x[M.col[p]];y[i]=s}return y}
+function detRun(wl,pulse){const P=FX.P,st=FX.st.map(a=>Float64Array.from(a));let[L,Hv,S,R,H,EW]=st;if(pulse){L[pulse.k]+=pulse.L;Hv[pulse.k]+=pulse.H}
+ const dS=Math.pow(.5,1/P.HL_SED),dR=Math.pow(.5,1/P.HL_SHORE),rec=new Set(FX.FR),out=[];const acc=(P.N_BUNKER*P.V_BUNKER+P.R_TANKER*P.V_TANKER)/52;
+ for(let w=0;w<520;w++){const f=FX.WM[w%52],dm=wl?P.DET_MAX*Math.min(1,w/P.RAMP):0;
+  for(let k=0;k<NB;k++){let lam=P.N_BILGE/52*f*FX.share[k];if(wl)lam*=1-dm*Math.min(1,Math.max(0,FX.pc[k]/P.DET_REF));L[k]+=lam;Hv[k]+=acc*FX.share[k]}
+  const sL=new Float64Array(NB),sH=new Float64Array(NB),cs=new Float64Array(NB);
+  for(let k=0;k<NB;k++){const lL=L[k]*(1-P.SURV_L),lH=Hv[k]*(1-P.SURV_H);S[k]=S[k]*dS+P.TO_SED_L*lL+P.TO_SED_H*lH;sL[k]=L[k]*P.SURV_L;sH[k]=Hv[k]*P.SURV_H;cs[k]=sL[k]+sH[k]}
+  const cr=mv(CSR.C,cs);L=mv(CSR.T,sL);Hv=mv(CSR.T,sH);const h=new Float32Array(NB);
+  for(let k=0;k<NB;k++){R[k]=R[k]*dR+cr[k]*.5;const ex=P.W_SURF*(L[k]+Hv[k])+P.W_RES*(S[k]+R[k]);EW[k]=EW[k]*(51/52)+ex;const r=P.R0/(1+EW[k]/P.A50);H[k]=H[k]*(1-r)+P.K_DOSE*ex;h[k]=100/(1+H[k])}
+  if(rec.has(w+1))out.push(h)}return out}
+const SPU={bilge:[1,0],bunker:[0,60],major:[0,5000],wreck:[0,300]};
+function spillDelta(){if(!SPILL||SPILL.src<0){DELTA=null;return}if(!CSR)CSR={T:csr(FX.T),C:csr(FX.C)};if(!BASE)BASE=[detRun(0),detRun(1)];
+ const u=SPU[SPILL.ty]||[0,100],k=SPILL.src,P=FX.P,cut=SPILL.known?P.ACC_CUT:Math.min(P.ACC_CUT,P.ACC_CUT*FX.pc[k]/P.DET_REF);
+ DELTA=[0,1].map(wl=>{const m=wl?1-cut:1,run=detRun(wl,{k,L:u[0]*m,H:u[1]*m});return run.map((h,n)=>{const d=new Float32Array(NB);for(let q=0;q<NB;q++)d[q]=h[q]-BASE[wl][n][q];return d})})}
+addEventListener('message',e=>{const m=e.data;if(!m||!m.rasat)return;let i=-1;for(let q=0;q<4;q++)if($('f'+q).contentWindow===e.source)i=q;if(i<0)return;
+ if(m.kind==='ready'){READY[i]=true;if(i>0){$('w'+i).style.display='none';send(i)}if(i===0)startOthers()}
+ else if(m.kind==='cam'){if($('lnk').checked)bcast(m,i)}
+ else if(m.kind==='hov'){HOV=m.n;bcast({kind:'hov',n:m.n},i);hov()}
+ else if(m.kind==='t'){if(i===0)bcast({kind:'t',T:m.T},0)}
+ else if(m.kind==='spill'){if(m.none){SPILL=null;DELTA=null;$('k0').innerHTML='<span>spill drill and network run here</span>'}else{const nw=!SPILL||SPILL.id!==m.id||SPILL.known!==m.known;SPILL=m;if(nw)spillDelta();
+   $('k0').innerHTML='<span>'+({bilge:'bilge discharge',bunker:'fuel leak',major:'tanker casualty',wreck:'wreck leak'}[m.ty]||m.ty)+' · +'+Math.max(0,Math.round(m.el))+' h</span><span>'+(m.known?'<i style="color:#5fd3ff">alert on land</i>':m.det?'<i style="color:#7dffb0">sensed, not on land yet</i>':'<i style="color:#ff6b6b">not sensed yet</i>')+'</span><span>boxes hit <i>'+m.aff.length+'</i></span>'}
+  sendAll()}});
+let started=false;function startOthers(){if(started)return;started=true;[1,2,3].forEach((i,n)=>setTimeout(()=>{$('f'+i).src='index.html?pane=h'},n*1500))}
+setTimeout(startOthers,15000);
+// selectors
+document.querySelectorAll('.bar select').forEach(s=>{const i=+s.dataset.i;s.innerHTML=Object.entries(VIEWS).map(([k,v])=>'<option value="'+k+'"'+(k===VIEW[i]?' selected':'')+'>'+v+'</option>').join('');s.onchange=()=>{VIEW[i]=s.value;send(i)}});
+// transport
+function setF(f){F=Math.max(0,Math.min(FX.FR.length,f));$('fr').value=F;sendAll()}
+$('fr').addEventListener('input',e=>{setF(+e.target.value)});
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶';if(playing&&F>=FX.FR.length)setF(0);lastT=performance.now();acc=0;if(playing)requestAnimationFrame(tick)};
+function tick(t){if(!playing)return;acc+=(t-lastT)/1000*(+$('spd').value);lastT=t;if(acc>=1){const n=Math.floor(acc);acc-=n;setF(F+n);if(F>=FX.FR.length){playing=false;$('play').textContent='▶'}}requestAnimationFrame(tick)}
+$('ib').onclick=()=>{const e=$('info');e.style.display=e.style.display==='block'?'none':'block'};
+function asm(){const a=D.assume,y=v=>Math.round(v*10)/10;$('asm').innerHTML=[
+ ['Bilge discharges','~'+a.N_BILGE.toLocaleString()+' a year in Oman waters, placed by ship traffic, monthly season from slicks'],
+ ['Accidents','fuel leaks '+a.N_BUNKER+' a year ('+a.V_BUNKER+' units each); a tanker casualty about one in '+Math.round(1/a.R_TANKER)+' years ('+a.V_TANKER.toLocaleString()+' units); 1 unit = one typical bilge discharge'],
+ ['Movement','weekly transfer between 25 km boxes from the currents + 3 % wind: oil stays, moves, lands on a coast or leaves'],
+ ['Afloat after a week',Math.round(a.SURV_L*100)+' % of sheen, '+Math.round(a.SURV_H*100)+' % of heavy oil; part of the rest settles'],
+ ['Residue half-life',y(a.HL_SED_w/52)+' years on the sea floor, '+y(a.HL_SHORE_w/52)+' years on the shore'],
+ ['Recovery','about '+Math.round(1/a.R0)+' weeks for an unstressed box, halved when a year\'s exposure reaches '+a.A50+' units: boxes hit every year recover more and more slowly'],
+ ['Network','v9 drifters and relays (AIS-optimised) with the full patrol package: coast-guard boats, helicopters, patrol aircraft, partner ships, 3 drones, 4 long-range drones; an aircraft or boat that hears a drifter carries its data until it has a link to land'],
+ ['Chance of being caught','sensed within 3 h × that report reaching land within 72 h (enough to match the ship on AIS)'],
+ ['With 4WATCH','discharges fall by up to '+Math.round(a.DET_MAX*100)+' % where the chance of being caught reaches '+Math.round(a.DET_REF*100)+' %, built up over the first year; early detection takes up to '+Math.round(a.ACC_CUT*100)+' % of accident oil out'],
+ ['Last 72 h','prior from traffic; strong evidence where an alarm reached land (placed where that oil is now); counter-evidence for each drifter-hour whose data got home; no data stays grey and hatched'],
+ ['Forecast numbers',a.NR+' random futures per worldline; boxes show the middle case (median)'],
+ ['Spill drill','bilge 1 unit, fuel leak 60, tanker 5,000, wreck 300, added to the box where it starts']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')}
+Promise.all([fetch('data/health.json').then(r=>r.json()),fetch('data/health_frames.json').then(r=>r.json())]).then(([d,fx])=>{D=d;FX=fx;NB=d.boxes.length;MED=[b64u8(fx.frames['0']),b64u8(fx.frames['1'])];
+ $('fr').max=FX.FR.length;const tk=$('ticks'),N=FX.FR.length;[[0,'now'],[13,'3 m'],[52,'1 y'],[104,'2 y'],[260,'5 y'],[520,'10 y']].forEach(([w,l])=>{const f=w?FX.FR.indexOf(w)+1:0;if(f<0)return;const s=document.createElement('span');s.style.left=(f/N*100)+'%';s.textContent=l;tk.append(s)});
+ asm();sendAll()});
+</script></body></html>

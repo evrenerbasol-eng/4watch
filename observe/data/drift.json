@@ -1,0 +1,18 @@
+{
+  "schema": "rasat.marine.drift/1",
+  "generated": "2026-12-15",
+  "status": "SİMÜLASYON",
+  "source": "../map/data/meta.json + ../map/data/wind_meta.json + ../map/data/lut.b64.txt · T-016",
+  "assumptions": [
+    "D-90 plakası açıkken rüzgâr payı ölçülmedi. Rüzgâr kayması sıfır kabul edildi.",
+    "Hareket, saatlik model alanında on dakikalık RK2 adımlarıyla hesaplanır. Görsel parçacıkların hızı temsilidir."
+  ],
+  "data": {
+    "limit": 50,
+    "alpha": 0,
+    "stepMinutes": 10,
+    "hoursPerSecond": 2,
+    "utcOffset": 4,
+    "speedBreaks": [0, 0.15, 0.4, 0.7, 1.0, 1.5]
+  }
+}

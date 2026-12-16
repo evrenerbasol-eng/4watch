@@ -602,7 +602,7 @@
     } else {
       // Local verification only. The entered value is never sent, saved or logged.
       const verifiedSession = session.start(username, value);
-      if (!verifiedSession) { showError('BY INVITATION ONLY'); return; }
+      if (!verifiedSession) { showError('INCORRECT PASSWORD'); return; }
       const passwordCell = Number(activeCell.dataset.cell);
       username = verifiedSession.username;
       drafts.password = '';
@@ -756,5 +756,6 @@
   else {
     window.WatchLauncher.clear();
     scheduleAmbient(TIMING.firstAmbient);
+    openLogin();
   }
 })();

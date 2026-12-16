@@ -1,0 +1,20 @@
+{
+  "schema": "rasat.marine.fleet_preview/1",
+  "generated": "2026-12-15",
+  "source": "RASAT_MARINE_MODULES_V6.html (arayüz örneği), ../map/data/stations.json (planlanan konumlar ve kıyı menzilleri), ../map/index.html (rk, setRadio)",
+  "status": "VARSAYIM",
+  "assumptions": [
+    "Filo adedi ve düzenleme sınırları arayüz denemesi içindir. Değişiklikler sayfa yenilenince sıfırlanır.",
+    "LoRa kıyı menzilleri istasyonların d ve r alanlarından gelir. Cihazlar arası menziller düz yer iki ışın modelinin planlama varsayımlarıdır. Saha ölçümü yoktur.",
+    "Şemalar ve sinyal hareketi temsilidir. İstasyon kayıtları planlanan konumlardır."
+  ],
+  "data": {
+    "radio": {
+      "height": {"drifter": 0.3, "relay": 0.5},
+      "transmitDbm": 14, "gainDb": 4, "sensitivityDbm": [-123, -132]
+    },
+    "drifterCount": 24,
+    "changeLimit": 100,
+    "fleetLimit": 1000
+  }
+}

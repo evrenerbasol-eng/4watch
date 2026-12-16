@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4WATCH Marine — 01 / Observation</title>
+<link rel="stylesheet" href="../map/maplibre-gl.css">
+<link rel="stylesheet" href="ocean.css">
+<style>
+@font-face{font-family:'IBM Plex Sans';src:url('../map/fonts/IBMPlexSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('../map/fonts/IBMPlexSans-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('../map/fonts/IBMPlexMono-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+:root{
+ --frame:#061B21;--sea:#08222C;--land:#28454B;--text:#D8EAE4;--muted:#90B2AD;--accent:#56DDA0;
+ --grid:#83B6B0;--veil:#BAD6CD;--line:rgba(131,182,176,.22);
+ --cell:40px;--grid-alpha:.3;--bar:44px;--foot:44px
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--frame);color:var(--text);font:13px/1.4 'IBM Plex Sans',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.bar{position:absolute;left:0;right:0;height:var(--bar);display:flex;align-items:center;padding:0 18px;background:var(--frame);z-index:5}
+.top{top:0;border-bottom:1px solid var(--line)}
+.foot{bottom:0;height:var(--foot);border-top:1px solid var(--line);gap:28px}
+.crumb{letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+.crumb b{font-weight:400;color:var(--muted);margin-right:10px}
+.spacer{flex:1}
+.tool{width:34px;height:32px;display:grid;place-items:center;border-radius:4px;color:var(--text);opacity:.85}
+.tool:hover,.tool[aria-pressed=true]{background:rgba(86,221,160,.10);opacity:1}
+.tool svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4}
+#map{position:absolute;left:0;right:0;top:var(--bar);bottom:var(--foot);background:var(--sea)}
+#grid{position:absolute;left:0;right:0;top:var(--bar);bottom:var(--foot);pointer-events:none;z-index:2;opacity:var(--grid-alpha);
+ background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+ background-size:var(--cell) var(--cell);transition:opacity .26s}
+#grid[hidden]{display:block;opacity:0}
+.lbl{pointer-events:none;color:var(--text);text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 3px rgba(6,27,33,.9)}
+.lbl.place{font-size:11px;letter-spacing:.12em;margin-left:12px;margin-top:-14px}
+.lbl.region{font-size:20px;letter-spacing:.42em;font-weight:400;opacity:.9}
+.lbl.sea{font-size:14px;letter-spacing:.42em;opacity:.8}
+.brand{letter-spacing:.24em;font-size:12px}
+.time{display:flex;align-items:center;gap:12px;flex:0 1 420px;color:var(--muted);font-size:11px;letter-spacing:.12em}
+.time input{flex:1;accent-color:var(--accent)}
+.time input:disabled{opacity:1;cursor:default}
+.legend{display:flex;align-items:center;gap:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sw{display:inline-block;width:16px;height:16px;border:1px solid var(--line);border-radius:2px;margin-right:9px;vertical-align:-3px}
+.tag{font:10px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;cursor:help;padding:2px 6px;border:1px solid rgba(240,194,122,.35);border-radius:3px}
+.tag b{color:#f0c27a;font-weight:400}
+.foot .brand{border-left:1px solid var(--line);padding-left:22px}
+.tag{flex:none;white-space:nowrap}
+@media (max-width:1050px){
+ .foot{gap:12px;padding-inline:12px}
+ .foot .brand{white-space:nowrap;padding-left:12px}
+ .foot .brand span,.foot .spacer{display:none}
+ .foot .time,.time input{min-width:0}
+ .legend{gap:12px;white-space:nowrap}
+}
+@media (max-width:720px){
+ .foot .time{display:none}
+ .foot{justify-content:space-between}
+}
+@media (max-width:600px){
+ :root{--foot:64px}
+ .foot{display:grid;grid-template-columns:auto 1fr auto;gap:0 6px}
+ .legend{display:contents}
+ .legend>span:nth-child(2){grid-column:2/4;justify-self:end}
+ .tag{grid-row:2;grid-column:1/3;justify-self:start}
+ .foot .brand{grid-row:2;grid-column:3;justify-self:end;padding-left:6px;letter-spacing:.12em}
+}
+#pop{position:absolute;right:14px;top:calc(var(--bar) + 8px);z-index:6;background:rgba(6,27,33,.96);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:230px}
+#pop[hidden]{display:none}
+#pop h3{margin:0 0 8px;font-size:11px;font-weight:400;letter-spacing:.18em;color:var(--muted)}
+#pop label{display:flex;gap:9px;align-items:center;padding:4px 0}
+#pop .sizes{display:flex;gap:6px;margin-top:8px}
+#pop .sizes button{border:1px solid var(--line);border-radius:3px;padding:2px 9px}
+#pop .sizes button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.maplibregl-ctrl-attrib{background:rgba(6,27,33,.7)!important;color:var(--muted)!important}
+.maplibregl-ctrl-attrib a{color:var(--muted)!important}
+.maplibregl-popup-content{background:#061B21;color:var(--text);border:1px solid var(--line);font-size:12px;padding:8px 10px}
+.maplibregl-popup-tip{border-top-color:#061B21!important;border-bottom-color:#061B21!important}
+#fleet{position:absolute;inset:var(--bar) 0 var(--foot);z-index:3;pointer-events:none}
+#err{position:absolute;inset:var(--bar) 0 var(--foot);display:grid;place-items:center;color:var(--muted);z-index:4}
+#err[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#grid{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar top">
+ <div class="crumb"><b>01</b>/ &nbsp;OBSERVATION</div>
+ <div class="spacer"></div>
+ <button class="tool" id="zout" title="Uzaklaş" aria-label="Uzaklaş"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+ <button class="tool" id="zin" title="Yakınlaş" aria-label="Yakınlaş"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button>
+ <button class="tool" id="gridbtn" title="Kareler" aria-label="Kareler" aria-pressed="true"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14"/><path d="M10 3v14M3 10h14"/></svg></button>
+ <button class="tool" id="laybtn" title="Katmanlar" aria-label="Katmanlar" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 3l7 4-7 4-7-4z"/><path d="M3 11l7 4 7-4"/></svg></button>
+</header>
+<div id="pop" hidden>
+ <h3>KATMANLAR</h3>
+ <label><input type="checkbox" id="l-current" disabled> Akıntı (Copernicus model analizi)</label>
+ <label><input type="checkbox" id="l-speed" disabled> Hız ısı haritası</label>
+ <label><input type="checkbox" id="l-fog" checked> Bilgi sisi (örnek)</label>
+ <label><input type="checkbox" id="l-range"> Ağ menzili (hesap)</label>
+ <label><input type="checkbox" id="l-net" checked> Ağ düğümleri</label>
+ <label><input type="checkbox" id="l-lbl" checked> Etiketler</label>
+ <label><input type="checkbox" id="l-sat" checked> Uydu dokusu</label>
+ <h3 style="margin-top:12px">KARE BOYUTU</h3>
+ <div class="sizes" id="sizes"></div>
+</div>
+<div id="map" role="region" aria-label="Umman Körfezi ve Arap Denizi haritası"></div>
+<canvas id="flow" aria-hidden="true" hidden></canvas>
+<div id="grid" aria-hidden="true"></div>
+<div id="drifters" aria-hidden="true"></div>
+<div id="oceanNotice" role="status" hidden></div>
+<section id="driftCard" aria-label="Bırakılan drifter’lar" hidden>
+ <div class="drift-head"><strong>D-90</strong><span id="simBadge"></span><span id="dropCount"></span></div>
+ <div id="dropState" role="status"></div>
+ <div id="leeway"></div>
+ <div class="drift-actions">
+  <button id="clearDrops">Temizle</button>
+  <button id="placeDrops" aria-pressed="false">+ Bırak</button>
+ </div>
+</section>
+<div id="fleet" lang="en" hidden></div>
+<div id="err" hidden></div>
+<footer class="bar foot">
+ <button id="currentToggle" disabled aria-label="Akıntı (Copernicus model analizi)" aria-pressed="false" title="Akıntı (Copernicus model analizi)">
+  <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 6Q4 3 8 6T16 6T23 6M1 11Q4 8 8 11T16 11T23 11M1 16Q4 13 8 16T16 16T23 16"/></svg>
+  <span>Akıntı</span>
+ </button>
+ <div class="time" id="oceanTime" hidden>
+  <div class="time-label"><span id="period"></span><span id="omanTime"></span></div>
+  <div class="hour-controls">
+   <button id="prevHour" title="Önceki saat" aria-label="Önceki saat">‹</button>
+   <button id="playHours" aria-pressed="false" aria-label="Oynat" title="Oynat">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M4 2L14 8L4 14Z"/><path class="pause" d="M3 2h4v12H3ZM9 2h4v12H9Z"/></svg>
+   </button>
+   <input id="modelHour" type="range" min="0" step="1" value="0" disabled aria-label="Model saati">
+   <button id="nextHour" title="Sonraki saat" aria-label="Sonraki saat">›</button>
+  </div>
+ </div>
+ <div class="spacer"></div>
+ <div class="legend">
+  <span><i class="sw" style="background:transparent"></i>Clear</span>
+  <span><i class="sw" style="background:rgba(186,214,205,.30)"></i>Limited knowledge</span>
+  <span class="tag" id="status" title="">—</span>
+ </div>
+ <div class="brand">4WATCH MARINE<span> AWARENESS SYSTEM</span></div>
+</footer>
+<script src="fleet.js"></script>
+<script src="../shared/ocean.js"></script>
+<script src="drift.js"></script>
+<script src="flow.js"></script>
+<script src="ocean.js"></script>
+<script src="../map/maplibre-gl-csp.js"></script>
+<script>
+(() => {
+'use strict';
+const TOK = {cells:[24,32,40], veil:0.30, range:0.11};
+const notify = (type, message) => { if (parent !== window) parent.postMessage({type, message}, location.origin); };
+const errorBox = document.getElementById('err');
+function fail(message) {
+  if (!errorBox.hidden) return;
+  errorBox.hidden = false;
+  errorBox.textContent = 'Harita yüklenemedi: ' + message;
+  notify('rasat:map-error', message);
+}
+notify('rasat:map-loading');
+if (!window.maplibregl) { fail('MapLibre yüklenmedi'); return; }
+
+// Grid: visual only, default on.
+const root = document.documentElement, grid = document.getElementById('grid'), gridBtn = document.getElementById('gridbtn');
+let cell = 40;
+const sizes = document.getElementById('sizes');
+for (const c of TOK.cells) {
+  const b = document.createElement('button'); b.textContent = c; b.setAttribute('aria-pressed', String(c === cell));
+  b.onclick = () => { cell = c; root.style.setProperty('--cell', c + 'px'); for (const x of sizes.children) x.setAttribute('aria-pressed', String(x === b)); };
+  sizes.append(b);
+}
+gridBtn.onclick = () => { const on = gridBtn.getAttribute('aria-pressed') !== 'true'; gridBtn.setAttribute('aria-pressed', String(on)); grid.hidden = !on; };
+const pop = document.getElementById('pop'), layBtn = document.getElementById('laybtn');
+layBtn.onclick = () => { pop.hidden = !pop.hidden; layBtn.setAttribute('aria-pressed', String(!pop.hidden)); };
+
+const status = document.getElementById('status');
+const example = {id: 'knowledge', source: 'fog-example', control: document.getElementById('l-fog'), opacity: TOK.veil};
+const range = {id: 'range', source: 'range-veil', control: document.getElementById('l-range'), opacity: TOK.range};
+const overlays = [example, range];
+let map;
+function updateOverlayStatus() {
+  const visible = overlays.filter(item => item.control.checked && !item.control.disabled && item.status);
+  const active = visible[0]; // The example takes priority when both layers are visible.
+  if (active) {
+    const label = document.createElement('b');
+    label.textContent = active.status;
+    status.replaceChildren(label);
+    status.title = visible.map(item => item.description).join('\n\n');
+  } else if (example.control.disabled) {
+    status.textContent = 'Bilgi katmanı: veri yok';
+    status.title = overlays.filter(item => item.control.disabled)
+      .map(item => item.control.parentElement.textContent.trim()).join(', ');
+  } else {
+    status.textContent = '—';
+    status.title = 'Bilgi katmanları kapalı';
+  }
+}
+
+function disableOverlay(item) {
+  item.control.checked = false;
+  item.control.disabled = true;
+  if (map.getLayer(item.id)) map.setLayoutProperty(item.id, 'visibility', 'none');
+  updateOverlayStatus();
+}
+
+try {
+  maplibregl.setWorkerUrl('../map/maplibre-gl-csp-worker.js');
+  map = new maplibregl.Map({
+    container: 'map', attributionControl: false, renderWorldCopies: false, minZoom: 0, maxZoom: 12,
+    bounds: [[54.3, 19.6], [62.6, 26.6]], fitBoundsOptions: {padding: 10},
+    style: {version: 8, projection: {type: 'globe'},
+      sky: {'sky-color':'#0A2732','horizon-color':'#163B46','fog-color':'#08131A','sky-horizon-blend':0.4,'horizon-fog-blend':0.6,'fog-ground-blend':0.4,
+            'atmosphere-blend':['interpolate',['linear'],['zoom'],0,0.55,4,0.3,6,0]},
+      sources: {}, layers: [{id: 'sea', type: 'background', paint: {'background-color': '#08222C'}}]}
+  });
+  window.__obsMap = map;
+  map.on('error', event => {
+    const optional = event.sourceId === 'knowledge-cells-src' ? range : overlays.find(item => item.source === event.sourceId);
+    if (optional) disableOverlay(optional);
+    else fail(event.error?.message || 'MapLibre hatası');
+  });
+  map.addControl(new maplibregl.AttributionControl({compact: true, customAttribution:
+    'Land: Natural Earth (public domain) · Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0 · Maritime boundaries: Marine Regions (VLIZ), CC BY'}), 'bottom-left');
+  document.getElementById('zin').onclick = () => map.zoomIn();
+  document.getElementById('zout').onclick = () => map.zoomOut();
+} catch (error) {
+  fail(error.message || 'WebGL başlatılamadı');
+  return;
+}
+
+const B = '../map/basemap/';
+map.on('load', async () => {
+  try {
+    const geo = (id, data) => map.addSource(id, {type: 'geojson', data});
+    geo('land-world', B + 'data/land_world_50m.geojson');
+    geo('land-region', B + 'data/land_region_10m.geojson');
+    geo('coast', B + 'data/coast.geojson');
+    geo('maritime', B + 'data/oman_sea.json');
+    map.addLayer({id: 'land-world', type: 'fill', source: 'land-world', paint: {'fill-color': '#28454B'}});
+    geo('sea-region', {type: 'Polygon', coordinates: [[[40,5],[75,5],[75,35],[40,35],[40,5]]]});
+    map.addLayer({id: 'sea-region', type: 'fill', source: 'sea-region', minzoom: 3, paint: {'fill-color': '#08222C', 'fill-antialias': false}});
+    // Regional land tone sits close to the toned satellite average so the image edge stays quiet.
+    map.addLayer({id: 'land-region', type: 'fill', source: 'land-region', minzoom: 3, paint: {'fill-color': ['interpolate', ['linear'], ['zoom'], 3, '#28454B', 5, '#4E5C59'], 'fill-antialias': false}});
+    map.addSource('sat-region', {type: 'image', url: B + 'img/region_land_feather.webp', coordinates: [[51,27.5],[64.5,27.5],[64.5,14],[51,14]]});
+    map.addSource('sat-sohar', {type: 'image', url: B + 'img/sohar_land_feather.webp', coordinates: [[56.2,24.9],[57.4,24.9],[57.4,23.9],[56.2,23.9]]});
+    const r = {'raster-saturation': -0.85, 'raster-brightness-min': 0.07, 'raster-fade-duration': 0};
+    // The approved observation view shows land texture already at the regional scale.
+    map.addLayer({id: 'sat-region', type: 'raster', source: 'sat-region', minzoom: 3.5, paint: {...r,
+      'raster-opacity': ['interpolate', ['linear'], ['zoom'], 3.5, 0, 5, 0.9], 'raster-brightness-max': 0.8, 'raster-contrast': 0.16, 'raster-saturation': -0.88}});
+    map.addLayer({id: 'sat-sohar', type: 'raster', source: 'sat-sohar', minzoom: 6.5, paint: {...r,
+      'raster-opacity': ['interpolate', ['linear'], ['zoom'], 6.5, 0, 7.8, 0.92], 'raster-brightness-max': 0.8, 'raster-contrast': 0.14, 'raster-saturation': -0.88}});
+    map.addLayer({id: 'coast', type: 'line', source: 'coast', minzoom: 3, paint: {'line-color': '#749B96', 'line-opacity': 0.4,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.4, 8, 0.8]}});
+    for (const [id, kind] of [['eez', 'eez'], ['tw12', '12nm']])
+      map.addLayer({id, type: 'line', source: 'maritime', minzoom: 4, filter: ['==', ['get', 'kind'], kind],
+        paint: {'line-color': '#52757C', 'line-opacity': 0.22, 'line-width': 0.6, 'line-dasharray': [3, 3]}});
+
+    // Knowledge layer. Default: illustrative example patches (VARSAYIM, labelled).
+    // Optional: network-range calculation (knowledge_grid.json), off by default.
+    const optionalData = response => response.ok ? response.json() : null;
+    const [ex, kg] = await Promise.all([
+      fetch('data/fog_example.json').then(optionalData).catch(() => null),
+      fetch('data/knowledge_grid.json').then(optionalData).catch(() => null)
+    ]);
+    function addOverlay(item, dataset) {
+      const veil = dataset?.data?.veil;
+      if (!dataset?.status || !Array.isArray(dataset.assumptions) || typeof veil?.image !== 'string' ||
+          !veil.image || !Array.isArray(veil.bounds) || veil.bounds.length !== 4 || !veil.bounds.every(Number.isFinite)) {
+        disableOverlay(item);
+        return;
+      }
+      const {id, source, opacity, control} = item;
+      item.status = dataset.status;
+      item.description = control.parentElement.textContent.trim() + ': ' + dataset.assumptions.join(' ');
+      const [w, s, e, n] = veil.bounds;
+      if (item === range && dataset.data.cells) {
+        geo('knowledge-cells-src', dataset.data.cells);
+        map.addLayer({id: 'knowledge-cells', type: 'fill', source: 'knowledge-cells-src', paint: {'fill-opacity': 0}});
+      }
+      map.addSource(source, {type: 'image', url: veil.image, coordinates: [[w, n], [e, n], [e, s], [w, s]]});
+      map.addLayer({id, type: 'raster', source, layout: {visibility: control.checked ? 'visible' : 'none'},
+        paint: {'raster-opacity': opacity, 'raster-fade-duration': 0, 'raster-resampling': 'linear'}}, 'coast');
+      control.onchange = () => {
+        map.setLayoutProperty(id, 'visibility', control.checked ? 'visible' : 'none');
+        updateOverlayStatus();
+      };
+    }
+    addOverlay(example, ex);
+    addOverlay(range, kg);
+    updateOverlayStatus();
+
+    // Network nodes from the planned network file (same data as the analysis map).
+    const response = await fetch('../map/data/stations.json');
+    if (!response.ok) throw new Error('Ağ düğümleri yüklenemedi (stations.json)');
+    const st = await response.json();
+    map.addSource('nodes', {type: 'geojson', data: {type: 'FeatureCollection', features: st.map(s => ({type: 'Feature',
+      properties: {name: s.name, kind: s.kind}, geometry: {type: 'Point', coordinates: [s.lon, s.lat]}}))}});
+    map.addLayer({id: 'nodes-halo', type: 'circle', source: 'nodes', paint: {'circle-radius': 7, 'circle-color': '#56DDA0', 'circle-opacity': 0.16, 'circle-blur': 0.6}});
+    map.addLayer({id: 'nodes', type: 'circle', source: 'nodes', paint: {'circle-radius': 3.2, 'circle-color': '#56DDA0', 'circle-stroke-color': '#061B21', 'circle-stroke-width': 0.8}});
+    const pop1 = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 10});
+    map.on('mouseenter', 'nodes', e => { map.getCanvas().style.cursor = 'pointer'; const p = e.features[0].properties;
+      pop1.setLngLat(e.features[0].geometry.coordinates).setText(p.name + ' · ' + ({core: 'kara düğümü', host: 'sabit platform', island: 'ada / fener'}[p.kind] || p.kind)).addTo(map); });
+    map.on('mouseleave', 'nodes', () => { map.getCanvas().style.cursor = ''; pop1.remove(); });
+
+    // Labels as HTML markers (no glyph server needed).
+    const labels = [['SOHAR', 'place', 56.73, 24.36], ['MUSCAT', 'place', 58.40, 23.59], ['OMAN', 'region', 56.9, 21.3], ['ARABIAN SEA', 'sea', 61.2, 20.6]];
+    const marks = labels.map(([t, k, lo, la]) => { const el = document.createElement('div'); el.className = 'lbl ' + k; el.textContent = t;
+      return new maplibregl.Marker({element: el, anchor: k === 'place' ? 'left' : 'center'}).setLngLat([lo, la]).addTo(map); });
+
+    const vis = (ids, on) => ids.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
+    document.getElementById('l-net').onchange = e => vis(['nodes', 'nodes-halo'], e.target.checked);
+    document.getElementById('l-sat').onchange = e => vis(['sat-region', 'sat-sohar'], e.target.checked);
+    document.getElementById('l-lbl').onchange = e => marks.forEach(m => m.getElement().style.display = e.target.checked ? '' : 'none');
+
+    // Keep the attribution collapsed (still one click away).
+    const at = document.querySelector('.maplibregl-ctrl-attrib'); if (at) { at.classList.add('maplibregl-compact'); at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
+    // Keep this optional. Loading the current data requires an explicit user action.
+    let ocean;
+    try {
+      ocean = ObservationOcean.attach(map, () => fetch('data/drift.json'));
+    } catch (error) { console.warn('Akıntı katmanı kullanılamıyor', error); }
+    // Optional planning UI shares the map's station records and never gates map-ready.
+    if (typeof MarineFleet !== 'undefined') {
+      const assets = [fetch('fleet.html'), fetch('fleet.css'), fetch('data/fleet-preview.json')];
+      MarineFleet.mount(document.getElementById('fleet'), assets, st, {
+        drop: ocean?.drop,
+        closeLayers() {
+          pop.hidden = true;
+          layBtn.setAttribute('aria-pressed', 'false');
+        },
+        locate(site) {
+          const control = document.getElementById('l-net');
+          control.checked = true;
+          vis(['nodes', 'nodes-halo'], true);
+          map.easeTo({center: [site.lon, site.lat], zoom: Math.max(map.getZoom(), 7), duration: 650});
+        }
+      }).catch(error => console.warn('Filo önizlemesi yüklenemedi', error));
+    }
+    map.once('idle', () => {
+      if (errorBox.hidden) notify('rasat:map-ready');
+    });
+  } catch (err) { fail(err.message || String(err)); }
+});
+})();
+</script>
+</body>
+</html>
