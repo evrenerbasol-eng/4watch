@@ -11,3 +11,4 @@
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;padding:36px var(--gut);background:#051216;border-top:1px solid #163a38;font-size:15px;color:#b5d4cb}.foot .logo svg{height:16px}.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-right:auto}.foot a{color:#b5d4cb;text-decoration:none}.foot a:hover{color:#fff}
 @media(max-width:1280px){.bar nav a{padding:10px 7px;font-size:14px}.home{font-size:14px}}
 @media(max-width:900px){.cards,.how ul,.access{grid-template-columns:minmax(0,1fr)}.homes .home:first-child{display:none}}
+.access p .btn{display:inline-flex}

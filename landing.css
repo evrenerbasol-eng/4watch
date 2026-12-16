@@ -1,0 +1,6 @@
+
+/* Public landing: product boxes are open; the login appears only after "Client login". */
+#to-login{display:none}[data-stage="complete"] #to-login{display:inline-flex}
+.only-login{display:inline-flex}[data-stage="complete"] .only-login{display:none}
+.restart{text-decoration:none}
+@media (max-width:720px){.top-actions .only-login{display:inline-flex}[data-stage="complete"] .top-actions .only-login{display:none}.top-actions .top-link{white-space:nowrap}}
