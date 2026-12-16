@@ -36,6 +36,22 @@
     { key: 'finance', name: 'Finance', href: './finance/index.html', lines: ['See where the\nnumbers are heading.', 'Decide before\nthe day closes.'], foot: 'ACCOUNTS / RISK' },
     { key: 'energy', name: 'Energy', href: './energy/index.html', lines: ['Hold it until\nit is needed.', 'Sun, storage,\ndemand.'], foot: 'STORAGE / DEMAND' },
   ];
+  const SHOT_IMGS = {"ai": ["ai.jpg", "ai-2.jpg", "ai-3.jpg", "ai-4.jpg", "ai-5.jpg"], "marine": ["marine.jpg", "marine-2.jpg", "marine-3.jpg", "marine-4.jpg", "marine-5.jpg"], "communications": ["communications.jpg", "communications-2.jpg", "communications-3.jpg"], "health": ["health.jpg", "health-2.jpg", "health-3.jpg", "health-4.jpg", "health-5.jpg"], "energy": ["energy.jpg", "energy-2.jpg", "energy-3.jpg", "energy-4.jpg", "energy-5.jpg"], "cities": ["cities.jpg", "cities-2.jpg", "cities-3.jpg", "cities-4.jpg"], "finance": ["finance.jpg", "finance-2.jpg", "finance-3.jpg", "finance-4.jpg"]};
+  const SHOT_LINES = {"marine": ["Follow a spill\nby its drift.", "Know where the\nsea takes it.", "Low-cost drifters.\nOne living map.", "Each release\nimproves the next."], "communications": ["One request.\nOne conversation.", "Every channel.\nOne agent.", "Solved, and\nconfirmed solved.", "Agents, models\nand records together."], "health": ["The last 20 hours.\nThe next four.", "Every bedside\nsignal, one line.", "See the turn\nbefore the alarm.", "A whole ward\nat a glance."], "ai": ["Know where.\nKnow when.", "Living world\nmodelling.", "Observe. Estimate.\nForecast. Correct.", "Every forecast\nshows its range."], "energy": ["Hold it until\nit is needed.", "Sun, storage,\ndemand.", "Charge, hold\nor sell.", "A data centre\nplanned by the hour."], "cities": ["See the\ncity change.", "An image is\none moment.", "Fill the time\nbetween passes.", "A forecast for\nevery district."], "finance": ["See where the\nnumbers are heading.", "Decide before\nthe day closes.", "Learn the\nusual rhythm.", "The whole book\nat a glance."]};
+  // Every picture and every line is shown once before any of them comes back.
+  let deck = [];
+  function nextCard(live) {
+    if (!deck.length) {
+      SHOTS.forEach(shot => { const imgs = SHOT_IMGS[shot.key], lines = SHOT_LINES[shot.key], o = Math.floor(Math.random() * lines.length); imgs.forEach((img, i) => deck.push({ shot, img, line: lines[(i + o) % lines.length], r: Math.random() })); });
+      deck.sort((a, b) => a.r - b.r);
+    }
+    let i = deck.findIndex(c => !live.has(c.shot.key) && c.shot.key !== nextCard.last);
+    if (i < 0) i = deck.findIndex(c => !live.has(c.shot.key));
+    if (i < 0) i = 0;
+    const card = deck.splice(i, 1)[0];
+    nextCard.last = card.shot.key;
+    return card;
+  }
   const grid = document.getElementById('tile-grid');
   const authFace = document.getElementById('auth-face');
   const authParking = document.getElementById('auth-parking');
@@ -308,10 +324,9 @@
     }
     if (!pairs.length) return;
     const live = new Set(Array.from(visuals.values()).map(r => r.key));
-    let shot = SHOTS[ambientCount % SHOTS.length];
-    if (live.has(shot.key)) shot = SHOTS.find(x => !live.has(x.key)) || shot;
+    const card = nextCard(live), shot = card.shot;
     const pair = pairs[Math.floor(Math.random() * pairs.length)], id = ++ambientCount;
-    const line = shot.lines[Math.floor(ambientCount / SHOTS.length) % shot.lines.length];
+    const line = card.line;
     pair.forEach((index, n) => {
       const tile = cells[index], picture = n === 0;
       const tone = ambientCount % 3 === 0 ? 'green' : 'dark';
@@ -320,7 +335,7 @@
       tile.classList.add(picture ? 'shot-photo' : 'shot-text');
       tile.setAttribute('aria-label', '4WATCH ' + shot.name + '. Open the product page.');
       const back = tile.querySelector('.tile-back');
-      if (picture) back.style.backgroundImage = `url("./assets/shots/${shot.key}.jpg")`;
+      if (picture) back.style.backgroundImage = `url("./assets/shots/${card.img}")`;
       const eyebrow = tile.querySelector('.snippet-eyebrow');
       eyebrow.innerHTML = '<svg viewBox="0 0 1321 216" aria-hidden="true"><use href="./assets/4watch.svg#word"/></svg><b></b>';
       eyebrow.querySelector('b').textContent = shot.name;
@@ -690,7 +705,8 @@
     scheduleAmbient(TIMING.firstAmbient);
   }
   window.RASATLogin = Object.freeze({ reset: resetLogin, wake: () => { if (ambientTimer === undefined) scheduleAmbient(TIMING.firstAmbient); } });
-  document.getElementById('to-login').addEventListener('click', resetLogin);
+  const openLogin = () => setTimeout(() => openField(cells[isCompact() ? 1 : 3], true, true), 450);
+  document.getElementById('to-login').addEventListener('click', () => { resetLogin(); openLogin(); });
   window.addEventListener('hashchange', () => { if (location.hash === '#login') resetLogin(); });
   
   window.addEventListener('resize', () => {
@@ -705,9 +721,10 @@
   configureStage();
   updateMotionControl();
   if (location.hash === '#login') session.clear();
-  if (session.getSnapshot()) showSystems(false);
+  if (session.getSnapshot()) { mode = 'complete'; configureStage(); setTimeout(() => showSystems(true), 1100); }
   else {
     window.WatchLauncher.clear();
     scheduleAmbient(TIMING.firstAmbient);
+    openLogin();
   }
 })();
