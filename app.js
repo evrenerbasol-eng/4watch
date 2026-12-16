@@ -168,6 +168,7 @@
     tile.appendChild(flipper);
     tile.addEventListener('pointerenter', () => {
       if (holdShot(tile, true)) return;
+      if (mode === 'complete') { hoverShot(tile); return; }
       if (transitionBusy || mode === 'complete' || escapedCell === tile) return;
       if (mode === 'password' && tile !== passwordTile()) return;
       clearTimeout(closeTimer);
@@ -180,7 +181,7 @@
       clearTimeout(previewTimer);
       scheduleClose();
     });
-    tile.addEventListener('click', () => { const r = visuals.get(tile); if (r?.href && tile.classList.contains('is-flipped')) location.href = r.href; else openField(tile, true); });
+    tile.addEventListener('click', () => { const r = visuals.get(tile); if (r?.href && tile.classList.contains('is-flipped')) location.href = r.href; else if (mode === 'complete') hoverShot(tile); else openField(tile, true); });
     tile.addEventListener('keydown', event => {
       if (mode === 'complete') return;
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); const r = visuals.get(tile); if (r?.href) location.href = r.href; else openField(tile, true); }
@@ -344,6 +345,23 @@
     });
   }
 
+  let hoverCount = 0;
+  function hoverShot(tile) {
+    const i = Number(tile.dataset.cell), width = isCompact() ? 3 : CONFIG.columns;
+    if (mode !== 'complete' || visuals.has(tile) || !visibleCell(i) || Math.floor(i / width) === 2 || tile.matches('.is-product,.is-reserved,.is-moving,.is-flipped')) return;
+    const live = new Set(Array.from(visuals.values()).map(r => r.key));
+    const card = nextCard(live), shot = card.shot, picture = hoverCount++ % 2 === 0, id = ++ambientCount;
+    const record = revealVisual(tile, 'hover', { eyebrow: '', footer: picture ? '' : shot.foot }, id % 3 === 0 ? 'green' : 'dark', 'top');
+    Object.assign(record, { pair: id, href: shot.href, key: shot.key, line: picture ? '' : card.line });
+    tile.classList.add(picture ? 'shot-photo' : 'shot-text');
+    tile.setAttribute('aria-label', '4WATCH ' + shot.name + '. Open the product page.');
+    if (picture) tile.querySelector('.tile-back').style.backgroundImage = `url("./assets/shots/${card.img}")`;
+    const eyebrow = tile.querySelector('.snippet-eyebrow');
+    eyebrow.innerHTML = '<svg viewBox="0 0 1321 216" aria-hidden="true"><use href="./assets/4watch.svg#word"/></svg><b></b>';
+    eyebrow.querySelector('b').textContent = shot.name;
+    if (!picture) recordTimeout(record, () => typeSnippet(record, card.line), TIMING.flip * .5);
+    if (!tile.matches(':hover')) recordTimeout(record, () => returnVisual(record), 4200);
+  }
   function saveDraft() { if (mode === 'username' || mode === 'password') drafts[mode] = field.value; }
   function finishClosingAuth(tile, immediate = false) {
     const closing = closingAuth.get(tile);
