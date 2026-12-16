@@ -26,3 +26,10 @@ html #experience:not([data-stage="complete"]) .only-login{display:inline-flex!im
 html[data-signed] #experience #to-login{display:none!important}
 .only-signed{display:none}html[data-signed] #experience[data-stage="complete"] .only-signed{display:inline-flex}
 @media (max-width:720px){html #experience[data-stage="complete"] .top-actions #to-login{font-size:12px;padding:0 10px;min-height:32px;white-space:nowrap}}
+
+.topbar{gap:14px}.top-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.top-nav a{padding:8px 9px;color:#cfe9df;text-decoration:none;font:400 14px/1 var(--sans);border-bottom:2px solid transparent;white-space:nowrap}
+.top-nav a:hover{color:#fff;border-bottom-color:#ff702f}
+.top-actions{margin-left:6px}.top-actions > span{display:none}
+@media (max-width:1500px){.top-nav a{padding:8px 6px;font-size:13px}.top-actions .top-link{padding:0 9px;font-size:12px}}
+@media (max-width:1180px){.top-actions{flex-wrap:wrap;justify-content:flex-end}.topbar{flex-wrap:wrap}.top-nav{order:3;width:100%;margin:0;overflow-x:auto;padding-bottom:4px}}

@@ -15,6 +15,7 @@
     energy: 'Compare generation with demand and explore how a shift in either could affect supply.',
     com: 'Follow a customer conversation as it unfolds and identify why the customer called.',
     cities: 'See what changed in the city between one satellite image and the next.',
+    approach: 'How one ontology and one core serve every field.',
     finance: 'Follow an account or a portfolio in time and see where it is heading.',
     health: 'View patient signals together over time and examine changes in the patient’s condition.'
   };

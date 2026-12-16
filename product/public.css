@@ -1,5 +1,5 @@
 
-.bar nav a{padding:10px 10px}.home.login{padding:0 14px;border:1px solid #2a5a52;border-radius:6px}.home.login:hover{border-color:var(--orange)}
+.bar nav a{padding:10px 8px}.home.login{padding:0 14px;border:1px solid #2a5a52;border-radius:6px}.home.login:hover{border-color:var(--orange)}
 .others{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .facts dd em{display:block;margin-top:8px;font-style:normal;font-size:14px;color:var(--orange)}.facts dt a{color:inherit;text-decoration:none}.facts dt a:hover{color:var(--orange)}
 .end .join{max-width:34em;margin:22px 0 22px;font-size:clamp(17px,1.4vw,21px);color:#dcebe6}.end p .btn{display:inline-flex}
